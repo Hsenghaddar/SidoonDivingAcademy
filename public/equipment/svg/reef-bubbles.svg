@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="165" height="155" viewBox="0 0 165 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="BUBBLES" clip-path="url(#clip0_0_36)">
+<path id="Vector" d="M119 40C119 44.9706 114.971 49 110 49C105.029 49 101 44.9706 101 40C101 35.0294 105.029 31 110 31C114.971 31 119 35.0294 119 40Z" stroke-width="4" stroke="#9BDAE6"/>
+<path id="Vector_2" d="M90 67C90 69.7614 87.7614 72 85 72C82.2386 72 80 69.7614 80 67C80 64.2386 82.2386 62 85 62C87.7614 62 90 64.2386 90 67Z" stroke-width="4" stroke="#9BDAE6"/>
+<path id="Vector_3" d="M149 80C149 83.866 145.866 87 142 87C138.134 87 135 83.866 135 80C135 76.134 138.134 73 142 73C145.866 73 149 76.134 149 80Z" stroke-width="4" stroke="#9BDAE6"/>
+<path id="Vector_4" d="M122 114C122 116.209 120.209 118 118 118C115.791 118 114 116.209 114 114C114 111.791 115.791 110 118 110C120.209 110 122 111.791 122 114Z" stroke-width="4" stroke="#9BDAE6"/>
+<path id="Vector_5" d="M20 145C25.3333 117.667 25.3333 97.6667 20 85M20 128C12.6667 111.333 7.33333 102 4 100M20 112C29.3333 94.6667 33 79 31 65" stroke-width="9" stroke-linecap="round" stroke="#9BDAE6"/>
+</g>
+<defs>
+<clipPath id="clip0_0_36">
+<rect width="165" height="155" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import whaleTail from '../assets/whale-tail.png'
 import whaleTailWhite from '../assets/whale-tail-white.png'
@@ -14,12 +14,21 @@ const LINKS = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export default function Navbar({ active = false }) {
+export default function Navbar({ active = false, accountControl }) {
   const [open, setOpen] = useState(false)
+  const menuId = useId()
+  const toggle = useRef(null)
   const close = () => setOpen(false)
 
+  function closeOnEscape(event) {
+    if (event.key === 'Escape' && open) {
+      close()
+      toggle.current?.focus()
+    }
+  }
+
   return (
-    <header className={`navbar${active ? ' navbar--white' : ''}`}>
+    <header className={`navbar${active ? ' navbar--white' : ''}`} onKeyDown={closeOnEscape}>
       <Link className="navbar__brand" to="/" aria-label="Sidon Diving Academy home" onClick={close}>
         <span className="navbar__logo">
           <img src={active ? whaleTailWhite : whaleTail} alt="" />
@@ -35,18 +44,20 @@ export default function Navbar({ active = false }) {
         className="navbar__toggle"
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        aria-controls={menuId}
+        ref={toggle}
+        onClick={() => setOpen((current) => !current)}
       >
         <span />
         <span />
         <span />
       </button>
 
-      <nav className={`navbar__menu${open ? ' is-open' : ''}`}>
+      <nav id={menuId} aria-label="Main navigation" className={`navbar__menu${open ? ' is-open' : ''}`}>
         <ul className="navbar__links">
           {LINKS.map((link) => (
             <li key={link.label}>
-              <NavLink className="navbar__link" to={link.href} end onClick={close}>
+              <NavLink className="navbar__link" to={link.href} end={link.href === '/'} onClick={close}>
                 {link.label}
               </NavLink>
             </li>
@@ -56,6 +67,7 @@ export default function Navbar({ active = false }) {
           BOOK YOUR DIVE
         </Link>
       </nav>
+      {accountControl && <div className="navbar__account" onClick={close}>{accountControl}</div>}
     </header>
   )
 }

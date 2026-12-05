@@ -21,22 +21,22 @@ const QUICK_LINKS = [
     { label: 'About Us', href: '/about' },
     { label: 'Contact Us', href: '/contact' },
     { label: 'Book Now', href: '/book' },
+    { label: 'Recycling', href: '/recycling' },
   ],
 ]
 
-// Replace '#' with the academy's real profile URLs.
 const SOCIALS = [
-  { label: 'Instagram', icon: instagram, href: '#' },
-  { label: 'Facebook', icon: facebook, href: '#' },
-  { label: 'TikTok', icon: tiktok, href: '#' },
-  { label: 'YouTube', icon: youtube, href: '#' },
+  { label: 'Instagram', icon: instagram, key: 'instagram' },
+  { label: 'Facebook', icon: facebook, key: 'facebook' },
+  { label: 'TikTok', icon: tiktok, key: 'tiktok' },
+  { label: 'YouTube', icon: youtube, key: 'youtube' },
 ]
 
-export default function Footer() {
+export default function Footer({ showWave = true, socialUrls = {} }) {
   return (
     <footer className="footer">
       {/* wave that sits on top of the footer, overlapping the section above */}
-      <img className="footer__wave" src={wave} alt="" aria-hidden="true" />
+      {showWave && <img className="footer__wave" src={wave} alt="" aria-hidden="true" />}
 
       <div className="footer__inner">
         <Link className="footer__brand" to="/" aria-label="Sidon Diving Academy home">
@@ -47,7 +47,7 @@ export default function Footer() {
           <span className="footer__name-sub">DIVING ACADEMY</span>
         </Link>
 
-        <div className="footer__quick">
+        <nav className="footer__quick" aria-label="Quick links">
           <h2 className="footer__heading">Quick Links</h2>
           <div className="footer__columns">
             {QUICK_LINKS.map((column, i) => (
@@ -60,14 +60,14 @@ export default function Footer() {
               </ul>
             ))}
           </div>
-        </div>
+        </nav>
 
         <div className="footer__follow">
           <h2 className="footer__heading">Follow Us</h2>
           <ul className="footer__social">
             {SOCIALS.map((s) => (
               <li key={s.label}>
-                <a href={s.href} aria-label={s.label} target="_blank" rel="noreferrer">
+                <a href={socialUrls[s.key] ?? `https://www.${s.key}.com/`} aria-label={s.label} target="_blank" rel="noreferrer">
                   <img src={s.icon} alt="" />
                 </a>
               </li>
