@@ -14,9 +14,12 @@
   background: transparent;
 }
 
-/* <Navbar active /> : white logo and links */
 .navbar--white {
   --text: #fff;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 /* Logo */
@@ -93,7 +96,8 @@
   transition: color 0.15s;
 }
 
-.navbar__link:hover {
+.navbar__link:hover,
+.navbar__link.active {
   color: var(--orange);
 }
 
@@ -202,6 +206,10 @@
 
   .navbar__link {
     color: var(--navy);
+  }
+
+  .navbar__link.active {
+    color: var(--orange);
   }
 
   .navbar__book,

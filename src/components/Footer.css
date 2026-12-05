@@ -4,10 +4,10 @@
 
   position: relative;
   background: #dff3f7;
-  overflow-x: clip; /* hide the coral that runs off the right edge, but let the wave stick out on top */
+  overflow-x: clip; 
 }
 
-/* Wave in the footer colour, sitting right on top of the footer */
+
 .footer__wave {
   position: absolute;
   top: -67px; /* 1px overlap so no gap shows */
@@ -17,7 +17,6 @@
   pointer-events: none;
 }
 
-/* Laid out on the 1440px design: content starts 50px from the left. */
 .footer__inner {
   position: relative;
   display: grid;

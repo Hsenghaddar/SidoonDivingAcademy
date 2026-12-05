@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import whaleTail from '../assets/whale-tail.png'
 import coral from '../assets/coral.png'
 import instagram from '../assets/instagram.png'
@@ -38,13 +39,13 @@ export default function Footer() {
       <img className="footer__wave" src={wave} alt="" aria-hidden="true" />
 
       <div className="footer__inner">
-        <a className="footer__brand" href="/" aria-label="Sidon Diving Academy home">
+        <Link className="footer__brand" to="/" aria-label="Sidon Diving Academy home">
           <span className="footer__logo">
             <img src={whaleTail} alt="" />
           </span>
           <span className="footer__name-main">SIDON</span>
           <span className="footer__name-sub">DIVING ACADEMY</span>
-        </a>
+        </Link>
 
         <div className="footer__quick">
           <h2 className="footer__heading">Quick Links</h2>
@@ -53,7 +54,7 @@ export default function Footer() {
               <ul key={i} className="footer__list">
                 {column.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href}>{link.label}</a>
+                    <Link to={link.href}>{link.label}</Link>
                   </li>
                 ))}
               </ul>

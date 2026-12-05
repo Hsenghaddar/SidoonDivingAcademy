@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import whaleTail from '../assets/whale-tail.png'
 import whaleTailWhite from '../assets/whale-tail-white.png'
 import './Navbar.css'
@@ -13,17 +14,13 @@ const LINKS = [
   { label: 'Contact', href: '/contact' },
 ]
 
-/**
- * <Navbar active />  -> white logo and links (for dark backgrounds / photos)
- * <Navbar />         -> blue logo and links (for light backgrounds)
- * The background is always transparent.
- */
 export default function Navbar({ active = false }) {
   const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
 
   return (
     <header className={`navbar${active ? ' navbar--white' : ''}`}>
-      <a className="navbar__brand" href="/" aria-label="Sidon Diving Academy home">
+      <Link className="navbar__brand" to="/" aria-label="Sidon Diving Academy home" onClick={close}>
         <span className="navbar__logo">
           <img src={active ? whaleTailWhite : whaleTail} alt="" />
         </span>
@@ -31,7 +28,7 @@ export default function Navbar({ active = false }) {
           <span className="navbar__name-main">SIDON</span>
           <span className="navbar__name-sub">DIVING ACADEMY</span>
         </span>
-      </a>
+      </Link>
 
       <button
         type="button"
@@ -49,15 +46,15 @@ export default function Navbar({ active = false }) {
         <ul className="navbar__links">
           {LINKS.map((link) => (
             <li key={link.label}>
-              <a className="navbar__link" href={link.href}>
+              <NavLink className="navbar__link" to={link.href} end onClick={close}>
                 {link.label}
-              </a>
+              </NavLink>
             </li>
           ))}
         </ul>
-        <a className="navbar__book" href="/book">
+        <Link className="navbar__book" to="/book" onClick={close}>
           BOOK YOUR DIVE
-        </a>
+        </Link>
       </nav>
     </header>
   )
