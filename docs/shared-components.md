@@ -1,12 +1,11 @@
 # Shared navigation, footer, and local profiles
 
-The navbar and footer paths in this guide describe the retained local implementation. The teammate's GitHub components are pending retrieval and integration.
-
-Use the same chrome on each page. The components load their own styles, fonts, and artwork from `public/shared`.
+Use the shared Navbar and Footer from `src/components` inside a React Router provider. The components use the academy artwork in `src/assets`. The local font definitions are in `src/components/fonts.css`.
 
 ```jsx
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import './components/fonts.css'
 
 export default function Page() {
   return (
@@ -45,15 +44,17 @@ function AppShell({ children }) {
 
 The shopping dialogs use the existing `.equipment-page` theme wrapper and the Equipment shopping stylesheet. For a page that only needs the shared navbar and footer, import them directly or use `SiteLayout` without an account control.
 
-Navbar reads `window.location.pathname` by default. If a router manages location, pass its reactive `pathname` into Navbar or SiteLayout. Exact paths and their subroutes match the relevant nav link. Home matches only `/`, and the active link has orange text and `aria-current="page"`.
+Navbar uses React Router's `NavLink`. Equipment stays active on its catalog subroutes, and Home matches only `/`. Pass the shopping profile icon through `accountControl`. Navbar's optional `active` prop selects the original white-on-hero branding for pages that need it.
 
 ## Routes
 
 | Status | Paths |
 | --- | --- |
 | Implemented | `/equipment`, `/equipment/products`, `/equipment/bundles` |
-| Pending page content | `/`, `/about`, `/courses`, `/recycling`, `/explore-the-sea`, `/contact` |
-| Pending booking and footer destinations | `/book`, `/learn-about-diving`, `/certifications` |
+| Pending page content | `/`, `/about`, `/courses`, `/recycling`, `/explore`, `/contact` |
+| Pending booking and footer destinations | `/book`, `/learn`, `/certifications` |
+
+Earlier links to `/explore-the-sea` and `/learn-about-diving` redirect to the shared routes.
 
 The preview provides a shared coming-soon view for pending routes. Wire new page components in `App.jsx` as they land. Footer social icons currently link to the platforms. Pass confirmed academy URLs through the Footer or SiteLayout `socialUrls` prop with the keys `instagram`, `facebook`, `tiktok`, and `youtube`.
 

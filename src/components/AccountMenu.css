@@ -1,21 +1,18 @@
-.site-navbar .site-account-button {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+.navbar .site-account-button {
+  display: grid;
+  place-items: center;
   box-sizing: border-box;
-  min-height: 44px;
-  max-width: 130px;
-  padding: 0 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid #bedce6;
-  border-radius: 23px;
+  border-radius: 50%;
   background: white;
   color: #073b57;
   font: 700 13px / 1.2 Montserrat, sans-serif;
   cursor: pointer;
 }
 
-.site-account-button svg { flex: none; }
-.site-account-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-account-panel { display: grid; gap: 15px; padding: 4px 14px 6px 0; overflow-wrap: anywhere; }
 .site-account-panel h2 { font-size: clamp(24px, 3vw, 31px); line-height: 1.2; }
 .site-account-panel p { color: #527184; font-size: 14px; }
@@ -41,11 +38,5 @@
 .site-account-form [role='alert'] { color: #9b321b; }
 
 @media (max-width: 430px) {
-  .site-navbar .site-account-button { max-width: 102px; padding-inline: 8px; }
   .site-account-panel { gap: 12px; }
-}
-
-@media (max-width: 350px) {
-  .site-navbar .site-account-button { width: 44px; justify-content: center; }
-  .site-account-button span { display: none; }
 }

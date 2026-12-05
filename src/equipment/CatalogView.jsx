@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { BundleCard, ProductCard } from './EquipmentPage.jsx'
 import { bundles, categories, equipmentPaths, filterProducts } from './catalog.js'
 import { CartControl, useShop } from './Shop.jsx'
@@ -10,8 +11,7 @@ const sortOptions = {
   rating: { label: 'Highest rating', compare: (a, b) => b.rating - a.rating || b.reviews - a.reviews },
 }
 
-function readFilters() {
-  const params = new URLSearchParams(window.location.search)
+function readFilters(params) {
   const category = params.get('category')
   const sort = params.get('sort')
   return {
@@ -23,34 +23,24 @@ function readFilters() {
 }
 
 function useFilters(type) {
-  const [filters, setFilters] = useState(readFilters)
+  const [params, setParams] = useSearchParams()
+  const filters = readFilters(params)
   const [draft, setDraft] = useState(filters.q)
 
   useEffect(() => {
-    function restore() {
-      const restored = readFilters()
-      setFilters(restored)
-      setDraft(restored.q)
-    }
-
-    window.addEventListener('popstate', restore)
-    return () => window.removeEventListener('popstate', restore)
-  }, [])
+    setDraft(filters.q)
+  }, [filters.q])
 
   function update(changes) {
     const next = { ...filters, ...changes }
-    const params = new URLSearchParams()
+    const nextParams = new URLSearchParams()
     if (type === 'products') {
-      if (next.q) params.set('q', next.q)
-      if (next.category !== 'all') params.set('category', next.category)
-      if (next.sort !== 'popular') params.set('sort', next.sort)
+      if (next.q) nextParams.set('q', next.q)
+      if (next.category !== 'all') nextParams.set('category', next.category)
+      if (next.sort !== 'popular') nextParams.set('sort', next.sort)
     }
-    if (next.saved) params.set('saved', '1')
-    const url = equipmentPaths[type] + (params.size ? `?${params}` : '')
-    if (window.location.pathname + window.location.search !== url) {
-      window.history.pushState(null, '', url)
-    }
-    setFilters(next)
+    if (next.saved) nextParams.set('saved', '1')
+    if (params.toString() !== nextParams.toString()) setParams(nextParams)
     setDraft(next.q)
   }
 

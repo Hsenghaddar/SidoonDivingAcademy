@@ -7,12 +7,12 @@ export function AccountButton({ onOpen, cartCount, wishlistCount }) {
   return (
     <button type="button" className="site-account-button" aria-haspopup="dialog"
       aria-label={`Account: ${activeProfile?.name ?? 'Guest'}, cart ${cartCount}, wishlist ${wishlistCount}`}
+      title={activeProfile?.name ?? 'Local account'}
       onClick={(event) => onOpen(event.currentTarget)}>
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="8" r="3.4" stroke="currentColor" strokeWidth="1.8" />
         <path d="M5 20v-1a7 7 0 0 1 14 0v1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
-      <span>{activeProfile?.name ?? 'Account'}</span>
     </button>
   )
 }

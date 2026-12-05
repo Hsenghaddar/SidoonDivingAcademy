@@ -1,43 +1,89 @@
-import Brand from './Brand.jsx'
-import { bookingPath, sharedAssets } from './siteRoutes.js'
+import { Link } from 'react-router-dom'
+import whaleTail from '../assets/whale-tail.png'
+import coral from '../assets/coral.png'
+import instagram from '../assets/instagram.png'
+import facebook from '../assets/facebook.png'
+import tiktok from '../assets/tiktok.png'
+import youtube from '../assets/youtube.png'
+import wave from '../assets/wave.svg'
 import './Footer.css'
 
-const columns = [
-  [['Home', '/'], ['Courses & Services', '/courses'], ['Equipment', '/equipment'], ['Learn About Diving', '/learn-about-diving'], ['Explore the Sea', '/explore-the-sea']],
-  [['Certifications', '/certifications'], ['About Us', '/about'], ['Contact Us', '/contact'], ['Book Now', bookingPath], ['Recycling', '/recycling']],
+const QUICK_LINKS = [
+  [
+    { label: 'Home', href: '/' },
+    { label: 'Courses & Services', href: '/courses' },
+    { label: 'Equipment', href: '/equipment' },
+    { label: 'Learn About Diving', href: '/learn' },
+    { label: 'Explore the Sea', href: '/explore' },
+  ],
+  [
+    { label: 'Certifications', href: '/certifications' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Contact Us', href: '/contact' },
+    { label: 'Book Now', href: '/book' },
+    { label: 'Recycling', href: '/recycling' },
+  ],
 ]
 
-const channels = [['Instagram', 'instagram'], ['Facebook', 'facebook'], ['TikTok', 'tiktok'], ['YouTube', 'youtube']]
+const SOCIALS = [
+  { label: 'Instagram', icon: instagram, key: 'instagram' },
+  { label: 'Facebook', icon: facebook, key: 'facebook' },
+  { label: 'TikTok', icon: tiktok, key: 'tiktok' },
+  { label: 'YouTube', icon: youtube, key: 'youtube' },
+]
 
-export default function Footer({ socialUrls = {} }) {
+export default function Footer({ showWave = true, socialUrls = {} }) {
   return (
-    <footer className="site-footer">
-      <div className="site-footer-inner">
-        <Brand stacked />
-        <nav aria-label="Quick links" className="site-footer-quick">
-          <h2>Quick Links</h2>
-          <div className="site-footer-links">
-            {columns.map((column) => (
-              <ul key={column[0][1]}>
-                {column.map(([name, href]) => <li key={href}><a href={href}>{name}</a></li>)}
+    <footer className="footer">
+      {/* wave that sits on top of the footer, overlapping the section above */}
+      {showWave && <img className="footer__wave" src={wave} alt="" aria-hidden="true" />}
+
+      <div className="footer__inner">
+        <Link className="footer__brand" to="/" aria-label="Sidon Diving Academy home">
+          <span className="footer__logo">
+            <img src={whaleTail} alt="" />
+          </span>
+          <span className="footer__name-main">SIDON</span>
+          <span className="footer__name-sub">DIVING ACADEMY</span>
+        </Link>
+
+        <nav className="footer__quick" aria-label="Quick links">
+          <h2 className="footer__heading">Quick Links</h2>
+          <div className="footer__columns">
+            {QUICK_LINKS.map((column, i) => (
+              <ul key={i} className="footer__list">
+                {column.map((link) => (
+                  <li key={link.label}>
+                    <Link to={link.href}>{link.label}</Link>
+                  </li>
+                ))}
               </ul>
             ))}
           </div>
         </nav>
-        <div className="site-footer-social">
-          <h2>Follow Us</h2>
-          <ul>
-            {channels.map(([name, icon]) => (
-              <li key={icon}><a href={socialUrls[icon] ?? `https://www.${icon}.com/`} aria-label={name}>
-                <img src={`${sharedAssets}${icon}.png`} alt="" />
-              </a></li>
+
+        <div className="footer__follow">
+          <h2 className="footer__heading">Follow Us</h2>
+          <ul className="footer__social">
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a href={socialUrls[s.key] ?? `https://www.${s.key}.com/`} aria-label={s.label} target="_blank" rel="noreferrer">
+                  <img src={s.icon} alt="" />
+                </a>
+              </li>
             ))}
           </ul>
         </div>
-        <div className="site-footer-coral site-footer-coral--large"><img src={`${sharedAssets}footer-coral.png`} alt="" /></div>
-        <div className="site-footer-coral site-footer-coral--small"><img src={`${sharedAssets}footer-coral.png`} alt="" /></div>
-        <small>© 2026 Sidon Diving Academy. All rights reserved.</small>
-        <p className="site-footer-tagline">Dive • Explore • Protect</p>
+
+        <p className="footer__copy">© 2026 Sidon Diving Academy. All rights reserved.</p>
+        <p className="footer__tagline">Dive • Explore • Protect</p>
+
+        <div className="footer__coral footer__coral--big" aria-hidden="true">
+          <img src={coral} alt="" />
+        </div>
+        <div className="footer__coral footer__coral--small" aria-hidden="true">
+          <img src={coral} alt="" />
+        </div>
       </div>
     </footer>
   )
