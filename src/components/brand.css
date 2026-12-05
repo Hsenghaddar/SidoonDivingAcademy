@@ -1,0 +1,27 @@
+@import './fonts.css';
+
+.site-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(5px, 1vw, 14px);
+  color: #073b57;
+  text-decoration: none;
+}
+
+.site-brand-mark {
+  display: block;
+  flex: none;
+  width: clamp(44px, 4.52vw, 65px);
+  aspect-ratio: 65 / 55;
+  overflow: hidden;
+}
+
+.site-brand-mark img { display: block; width: 100%; }
+.site-brand-name { display: grid; font-family: Poppins, sans-serif; white-space: nowrap; }
+.site-brand-name strong { font-size: clamp(19px, 2.083vw, 30px); line-height: 1.08; }
+.site-brand-name span { font-size: clamp(9px, 1.04vw, 15px); font-weight: 600; }
+.site-brand--stacked { flex-direction: column; gap: 0; text-align: center; }
+.site-brand--stacked .site-brand-mark { width: 65px; }
+.site-brand--stacked strong { font-size: 28px; line-height: 1.4; letter-spacing: 2.8px; }
+.site-brand--stacked .site-brand-name span { font-size: 13px; letter-spacing: 1.3px; }

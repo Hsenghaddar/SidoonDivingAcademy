@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="65" viewBox="0 0 1440 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Wave - pale page foreground" clip-path="url(#clip0_0_8)">
+<path id="Vector" d="M0 38.2799C130 58.8632 190 70.7799 300 46.9465C410 23.1132 465 32.8632 570 46.9465C675 61.0299 750 69.6965 875 48.0299C1000 26.3632 1040 32.8632 1160 49.1132C1280 65.3632 1350 58.8632 1440 39.3632V78.3632H0V38.2799Z" fill="#EAF9FD"/>
+</g>
+<defs>
+<clipPath id="clip0_0_8">
+<rect width="1440" height="65" fill="white"/>
+</clipPath>
+</defs>
+</svg>
