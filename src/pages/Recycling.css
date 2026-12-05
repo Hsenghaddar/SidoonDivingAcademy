@@ -1,0 +1,210 @@
+@font-face {
+  font-family: Montserrat;
+  src: url('/recycling/montserrat-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+.recycling-page {
+  --recycle-navy: #073b57;
+  --recycle-muted: #527184;
+  --recycle-pale: #eaf9fd;
+  --recycle-aqua: #5ce5ea;
+  --recycle-orange: #ff9500;
+  --recycle-width: min(89%, 1280px);
+  background: var(--recycle-pale);
+  color: var(--recycle-navy);
+  font-family: Poppins, sans-serif;
+  font-synthesis: none;
+}
+.recycling-page :where(h1, h2, h3, p, ol, ul, dl, dd) { margin: 0; }
+.recycling-page :where(ol, ul) { padding: 0; list-style: none; }
+.recycling-page :focus-visible { outline: 3px solid #08758e; outline-offset: 4px; }
+.recycling-shell { width: var(--recycle-width); margin-inline: auto; }
+.recycling-wave { display: block; width: 100%; height: auto; pointer-events: none; }
+.recycling-page h2 { font-size: clamp(1.85rem, 3.75vw, 3.375rem); line-height: 1.13; letter-spacing: -.03em; }
+.recycling-eyebrow { color: #08758e; font-size: clamp(.76rem, 1.16vw, 1rem); line-height: 1.4; letter-spacing: .085em; text-transform: uppercase; }
+.recycling-eyebrow + h2 { margin-top: 4px; }
+
+.recycling-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(570px, 83svh, 754px);
+  padding-block: 70px 110px;
+  overflow: clip;
+  background: var(--recycle-navy);
+  color: white;
+}
+.recycling-hero__image, .recycling-hero::before, .recycling-steps__water,
+.recycling-steps::before, .recycling-booking__image, .recycling-booking__card::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.recycling-hero__image, .recycling-steps__water, .recycling-booking__image { z-index: -2; object-fit: cover; }
+.recycling-hero::before, .recycling-steps::before, .recycling-booking__card::before { z-index: -1; content: ''; }
+.recycling-hero::before { background: linear-gradient(90deg, #07304ec9, #073b5740 58%, #073b5740); }
+.recycling-hero__copy { position: relative; }
+.recycling-hero__eyebrow { color: var(--recycle-aqua); font: 600 clamp(.81rem, 1.25vw, 1.125rem) / 1.5 Montserrat, sans-serif; letter-spacing: .2em; }
+.recycling-hero h1 { margin-top: 14px; font: 700 clamp(2.6rem, 4vw, 3.5rem) / 1.06 Montserrat, sans-serif; }
+.recycling-hero__copy > p:last-child { max-width: 464px; margin-top: 10px; font-size: clamp(.96rem, 1.25vw, 1.125rem); line-height: 1.6; }
+.recycling-hero .recycling-wave,
+.recycling-steps .recycling-wave { position: absolute; left: 0; }
+.recycling-hero__top-wave { top: -1px; }
+.recycling-hero__aqua-wave { bottom: -6px; }
+.recycling-hero__pale-wave { bottom: -1px; }
+
+.recycling-ocean { position: relative; padding: clamp(58px, 8vw, 135px) 0 clamp(48px, 6.4vw, 92px); }
+.recycling-ocean > .recycling-shell { position: relative; }
+.recycling-ocean__wave { position: absolute; top: -2px; transform: scaleY(-1); }
+.recycling-ocean__fish { position: absolute; top: calc(-1 * clamp(48px, 7vw, 115px)); width: min(30%, 213px); height: auto; }
+.recycling-ocean__intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; gap: clamp(22px, 3.5vw, 54px); }
+.recycling-ocean__summary { max-width: 48ch; margin-top: 10px; color: var(--recycle-muted); font-size: clamp(.96rem, 1.25vw, 1.125rem); line-height: 1.75; }
+.recycling-ocean__photo { width: 100%; aspect-ratio: 633 / 426; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 24px #073b5726; }
+.recycling-benefits { display: grid; gap: 12px; margin-top: 22px; }
+.recycling-benefits li { display: flex; align-items: start; gap: 13px; }
+.recycling-benefits__icon { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 36px; border-radius: 10px; background: #b1e9f242; }
+.recycling-benefits__icon--people img { position: absolute; }
+.recycling-benefits__icon--people img:nth-child(1) { top: 9px; left: 12px; }
+.recycling-benefits__icon--people img:nth-child(2) { top: 11px; left: 22px; }
+.recycling-benefits__icon--people img:nth-child(3) { bottom: 7px; left: 9px; }
+.recycling-benefits h3 { font-size: 1.03rem; font-weight: 600; }
+.recycling-benefits p { margin-top: 2px; color: var(--recycle-muted); font-size: .94rem; line-height: 1.5; }
+
+.recycling-steps {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(64px, 6.5vw, 106px) clamp(90px, 9vw, 144px);
+  background: #064b68;
+  color: white;
+}
+.recycling-steps__water { object-position: center 38%; }
+.recycling-steps::before { background: linear-gradient(180deg, #073b576b, #032f4629 50%, #032f4673); }
+.recycling-steps__top-wave { top: -1px; transform: rotate(180deg); }
+.recycling-steps__bottom-wave { bottom: -1px; }
+.recycling-steps .recycling-eyebrow { color: #ffbf68; font-weight: 600; }
+.recycling-steps__intro { margin-top: 7px; line-height: 1.6; }
+.recycling-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 4.6vw, 68px); }
+.recycling-steps__cards { margin-top: clamp(24px, 4vw, 62px); }
+.recycling-steps__cards li,
+.recycling-impact__cards div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: clamp(166px, 14vw, 202px);
+  padding: clamp(16px, 2.2vw, 30px);
+  border-radius: 16px;
+  background: white;
+  color: var(--recycle-navy);
+  text-align: center;
+  box-shadow: 0 4px 9px #032f4626;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.recycling-steps__cards h3 { display: flex; align-items: center; gap: clamp(10px, 1.45vw, 21px); font-size: clamp(1.3rem, 2.75vw, 2.5rem); font-weight: 600; line-height: 1.2; }
+.recycling-steps__number {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 3.4vw, 49px);
+  aspect-ratio: 1;
+  flex: none;
+  background: url('/recycling/step-number.svg') center / contain no-repeat;
+  font-size: clamp(1rem, 2.3vw, 2rem);
+}
+.recycling-steps__cards p { max-width: 28ch; margin-top: 15px; color: var(--recycle-muted); font-size: clamp(.87rem, 1.12vw, 1rem); line-height: 1.58; }
+.recycling-impact { padding-block: clamp(50px, 7vw, 98px) clamp(42px, 6vw, 82px); }
+.recycling-impact__cards { margin-top: clamp(25px, 4vw, 58px); }
+.recycling-impact__cards div { display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 12px; }
+.recycling-impact dt { color: var(--recycle-muted); font-size: clamp(.88rem, 1.12vw, 1rem); }
+.recycling-impact dd { font-size: clamp(1.75rem, 2.45vw, 2.35rem); font-weight: 600; }
+
+.recycling-booking { padding-top: clamp(8px, 1vw, 16px); }
+.recycling-booking__card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  min-height: 220px;
+  overflow: clip;
+  padding: clamp(22px, 4.2vw, 65px);
+  border-radius: 24px;
+  background: #064c61;
+  color: white;
+}
+.recycling-booking__card::before { background: rgb(6 59 79 / .7); }
+.recycling-booking .recycling-eyebrow { color: var(--recycle-aqua); font-weight: 600; letter-spacing: .15em; }
+.recycling-booking h2 { font-size: clamp(1.4rem, 2.36vw, 2.125rem); letter-spacing: normal; }
+.recycling-booking__copy > p:last-child { margin-top: 9px; color: #d8eaf0; font-size: .9375rem; line-height: 1.55; }
+.recycling-booking__link {
+  justify-self: start;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px 17px;
+  border-radius: 26px;
+  background: var(--recycle-orange);
+  color: #063449;
+  font-weight: 700;
+  text-decoration: none;
+}
+.recycling-booking__link:hover { background: #ffb042; }
+.recycling-booking__link:focus-visible { outline-color: white; }
+.recycling-booking__waves { display: grid; align-items: end; margin-top: clamp(45px, 6vw, 90px); }
+.recycling-booking__waves > img { grid-area: 1 / 1; }
+.layout:has(.recycling-page) > .footer > .footer__wave { display: none; }
+.layout:has(.recycling-page) > .navbar { background: #eaf9fd; }
+
+/* Shared account dialogs are mounted alongside the layout by ShopProvider. */
+body:has(.recycling-page) .eq-dialog {
+  position: fixed;
+  width: min(960px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 20px;
+  background: #f5fbfd;
+  color: #073b57;
+}
+body:has(.recycling-page) .eq-dialog--account { width: min(506px, calc(100% - 24px)); }
+body:has(.recycling-page) .eq-dialog--wishlist { width: min(680px, calc(100% - 24px)); }
+body:has(.recycling-page) .eq-drawer { inset: 0 0 0 auto; width: min(480px, 100%); height: 100dvh; max-height: none; margin: 0; border-radius: 20px 0 0 20px; }
+body:has(.recycling-page) .eq-dialog :where(h2, h3, p, ul) { margin: 0; }
+body:has(.recycling-page) .eq-dialog ul { padding: 0; list-style: none; }
+body:has(.recycling-page) .eq-dialog button { border: 0; font: inherit; cursor: pointer; }
+body:has(.recycling-page) .eq-dialog .eq-close { position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; background: white; color: #073b57; font-size: 24px; }
+body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-radius: 24px; background: #ff9500; color: #073b57; font-weight: 600; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .recycling-steps__cards li:hover, .recycling-impact__cards div:hover { transform: translateY(-4px); box-shadow: 0 11px 28px #073b572b; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recycling-hero__copy { animation: recycling-hero-enter .7s ease-out; }
+}
+@keyframes recycling-hero-enter { from { transform: translateY(10px); opacity: .8; } }
+
+@media (max-width: 900px) {
+  .recycling-page { --recycle-width: min(91%, 1280px); }
+  .recycling-ocean__intro { gap: 24px; }
+  .recycling-card-grid { gap: 14px; }
+  .recycling-steps__cards li { padding-inline: 12px; }
+}
+@media (max-width: 660px) {
+  .recycling-hero { min-height: clamp(445px, 67svh, 560px); padding-block: 48px 74px; }
+  .recycling-hero__image { object-position: 48% center; }
+  .recycling-hero::before { background: linear-gradient(90deg, #07304ed9, #073b5763 83%); }
+  .recycling-hero__copy > p:last-child { max-width: 33ch; }
+  .recycling-ocean__intro, .recycling-card-grid, .recycling-booking__card { grid-template-columns: minmax(0, 1fr); }
+  .recycling-ocean__fish { width: 105px; }
+  .recycling-steps__cards li, .recycling-impact__cards div { min-height: 128px; }
+  .recycling-booking__card { gap: 12px; border-radius: 18px; }
+  .recycling-booking__icon { width: 42px; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recycling-page *, body:has(.recycling-page) .eq-dialog, body:has(.recycling-page) .eq-dialog::backdrop { animation: none; transition: none; }
+}
