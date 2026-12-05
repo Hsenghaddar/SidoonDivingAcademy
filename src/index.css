@@ -1,0 +1,16 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #073b57;
+  background: #f5fbfd; /* page background from the Figma frames */
+}
+
+img {
+  display: block;
+}
