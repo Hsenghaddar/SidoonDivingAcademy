@@ -2,15 +2,20 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { categoryName, formatPrice, shopItems } from '../equipment/catalog.js'
 import { Artwork, useShop } from '../equipment/Shop.jsx'
+import useReveal from '../hooks/useReveal.js'
 import './Cart.css'
 
-function CartLine({ id, quantity }) {
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function CartLine({ id, quantity, index }) {
   const { changeQuantity, removeFromCart } = useShop()
+  const [removing, setRemoving] = useState(false)
   const item = shopItems.get(id)
   const details = item.items ? item.contents : `${item.brand} · ${categoryName(item.category)}`
 
   return (
-    <li className="cart-line">
+    <li className={`cart-line${removing ? ' is-removing' : ''}`} style={{ '--i': index }}
+      onAnimationEnd={(event) => { if (removing && event.animationName === 'cart-line-out') removeFromCart(id) }}>
       <Artwork className="cart-line__photo" file={item.image} alt={item.name} />
       <div className="cart-line__info">
         <h3>{item.name}</h3>
@@ -22,8 +27,8 @@ function CartLine({ id, quantity }) {
         </div>
       </div>
       <div className="cart-line__side">
-        <strong>{formatPrice(item.price * quantity)}</strong>
-        <button type="button" className="cart-line__remove" aria-label={`Remove ${item.name}`} onClick={() => removeFromCart(id)}>Remove</button>
+        <strong key={quantity} className="cart-pop">{formatPrice(item.price * quantity)}</strong>
+        <button type="button" className="cart-line__remove" aria-label={`Remove ${item.name}`} onClick={() => (reducedMotion() ? removeFromCart(id) : setRemoving(true))}>Remove</button>
       </div>
     </li>
   )
@@ -41,8 +46,10 @@ export default function Cart() {
     setMessage(promo.trim() ? 'This promo code is not valid.' : 'Enter a promo code first.')
   }
 
+  const page = useReveal()
+
   return (
-    <div className="cart-page">
+    <div className="cart-page" ref={page}>
       <section className="cart-hero" aria-labelledby="cart-title">
         <Artwork className="cart-hero__photo" file="cart-hero.png" />
         <div className="cart-hero__tint" />
@@ -56,10 +63,10 @@ export default function Cart() {
       </section>
 
       <div className="cart-body">
-        <section className="cart-card cart-items" aria-label="Items in your cart">
+        <section className="cart-card cart-items" aria-label="Items in your cart" data-reveal>
           {entries.length > 0 ? (
             <ul>
-              {entries.map(([id, quantity]) => <CartLine key={id} id={id} quantity={quantity} />)}
+              {entries.map(([id, quantity], index) => <CartLine key={id} id={id} quantity={quantity} index={index} />)}
             </ul>
           ) : (
             <div className="cart-empty">
@@ -69,11 +76,11 @@ export default function Cart() {
           )}
         </section>
 
-        <section className="cart-card cart-summary" aria-labelledby="summary-title">
+        <section className="cart-card cart-summary" aria-labelledby="summary-title" data-reveal style={{ '--delay': '150ms' }}>
           <h2 id="summary-title">Order Summary</h2>
           <p className="cart-summary__row">
             <span>Subtotal ({count} {count === 1 ? 'item' : 'items'})</span>
-            <span>Price: {formatPrice(subtotal)}</span>
+            <span key={subtotal} className="cart-pop">Price: {formatPrice(subtotal)}</span>
           </p>
           <p className="cart-summary__row">
             <span>Delivery</span>
@@ -86,7 +93,7 @@ export default function Cart() {
           </form>
           <p className="cart-summary__row cart-summary__total">
             <span>Total</span>
-            <span>Price: {formatPrice(subtotal)}</span>
+            <span key={subtotal} className="cart-pop">Price: {formatPrice(subtotal)}</span>
           </p>
           <button type="button" className="cart-summary__checkout" disabled={count === 0}
             onClick={() => setMessage('Online payment is coming soon. You can pay and pick up your order at the center.')}>

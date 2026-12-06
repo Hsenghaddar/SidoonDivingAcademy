@@ -241,3 +241,35 @@
   .cart-summary__promo input, .cart-summary__promo button { font-size: 15px; }
   .cart-summary__promo button { width: 76px; }
 }
+
+/* Animations (skipped for people who ask for reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .cart-hero__photo { animation: cart-hero-zoom 1600ms cubic-bezier(.2, .7, .2, 1) both; }
+  .cart-hero__text > * { animation: cart-rise 700ms cubic-bezier(.2, .7, .2, 1) both; }
+  .cart-hero__text > :nth-child(2) { animation-delay: 120ms; }
+
+  .cart-line { animation: cart-rise 550ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(250ms + var(--i, 0) * 110ms); }
+  .cart-line.is-removing { animation: cart-line-out 280ms ease-in forwards; pointer-events: none; }
+
+  .cart-line__photo { transition: transform 300ms ease; }
+  .cart-line:hover .cart-line__photo { transform: scale(1.06) rotate(-2deg); }
+
+  .cart-line__quantity button { transition: color 0.15s, transform 0.15s; }
+  .cart-line__quantity button:not(:disabled):hover { color: #073b57; transform: scale(1.25); }
+  .cart-line__remove { transition: color 0.15s; }
+
+  .cart-pop { display: inline-block; animation: cart-pop 350ms ease-out; }
+
+  .cart-summary__checkout { transition: background 0.15s, transform 0.2s, box-shadow 0.2s; }
+  .cart-summary__checkout:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(255 149 0 / 35%); }
+
+  .cart-summary__promo button { transition: color 0.15s, border-color 0.15s, background 0.15s; }
+  .cart-summary__promo button:hover { background: #f4fbfe; }
+
+  .cart-summary__message:not(:empty) { animation: cart-rise 300ms ease-out; }
+}
+
+@keyframes cart-hero-zoom { from { transform: scale(1.08); } }
+@keyframes cart-rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes cart-pop { 40% { transform: scale(1.15); color: #ff9500; } }
+@keyframes cart-line-out { to { opacity: 0; transform: translateX(-24px); } }
