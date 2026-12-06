@@ -9,6 +9,7 @@ import Recycling from './pages/Recycling.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Book from './pages/Book.jsx'
+import Cart from './pages/Cart.jsx'
 
 import EquipmentPage from './equipment/EquipmentPage.jsx'
 import { CatalogView } from './equipment/CatalogView.jsx'
@@ -45,6 +46,7 @@ export default function App() {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/book" element={<Book />} />
+              <Route path="/cart" element={<Cart />} />
             </Route>
           </Routes>
         </ShopProvider>
