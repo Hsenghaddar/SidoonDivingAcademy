@@ -136,7 +136,7 @@
 }
 
 /* Hamburger (small screens only) */
-.navbar__toggle {
+.navbar .navbar__toggle {
   display: none;
   flex-direction: column;
   justify-content: center;
@@ -219,7 +219,7 @@
 @media (max-width: 1190px) {
   .navbar { min-height: 76px; }
 
-  .navbar__toggle {
+  .navbar .navbar__toggle {
     display: flex;
     flex: none;
     order: 3;
