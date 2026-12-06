@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { categoryName, formatPrice, productById, shopItems } from './catalog.js'
-import AccountMenu, { AccountButton } from '../components/AccountMenu.jsx'
 import { useAccount } from '../context/AccountContext.jsx'
 import { useStoredValue } from '../context/localStorage.js'
 
@@ -97,7 +96,7 @@ export function ShopProvider({ children }) {
     openDetails: (item, trigger) => openPanel('details', trigger, item),
     changeQuantity, removeFromCart,
     openCart: () => { close(); navigate('/cart') },
-    openAccount: (trigger) => openPanel('account', trigger),
+    openWishlist: (trigger) => openPanel('wishlist', trigger),
   }
 
   return (
@@ -106,23 +105,12 @@ export function ShopProvider({ children }) {
       <div className="eq-shop-feedback" role="status" aria-atomic="true">{panel ? '' : currentNotice?.message}</div>
       {panel?.type === 'details' && <Details key={panel.item.id} item={panel.item} notice={currentNotice} close={close} trigger={panel.trigger}
         backToWishlist={panel.fromWishlist ? () => openPanel('wishlist', panel.trigger) : undefined} />}
-      {panel?.type === 'account' && (
-        <Modal title="Local profiles" kind="account" close={close} trigger={panel.trigger}>
-          {(titleId) => <AccountMenu titleId={titleId} cartCount={count} wishlistCount={favorites.length}
-            openCart={value.openCart} openWishlist={() => openPanel('wishlist', panel.trigger)} />}
-        </Modal>
-      )}
       {panel?.type === 'wishlist' && (
         <Wishlist close={close} trigger={panel.trigger} notice={currentNotice}
           openDetails={(item) => openPanel('details', panel.trigger, item, true)} />
       )}
     </ShopContext.Provider>
   )
-}
-
-export function ShopAccountControl() {
-  const { count, favorites, openAccount } = useShop()
-  return <AccountButton onOpen={openAccount} cartCount={count} wishlistCount={favorites.length} />
 }
 
 export function FavoriteButton({ item, className = '' }) {
