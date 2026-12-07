@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import useReveal from '../hooks/useReveal.js'
 import OceanCleanup from './recycling/OceanCleanup.jsx'
 import './Recycling.css'
 
@@ -28,10 +29,14 @@ function Wave({ name, className = '' }) {
 }
 
 export default function Recycling() {
+  const page = useReveal()
   return (
-    <div className="recycling-page">
+    <div className="recycling-page" ref={page}>
       <section className="recycling-hero" aria-labelledby="recycling-title">
         <img className="recycling-hero__image" src={asset('turtle-recycling-hero.png')} alt="" fetchPriority="high" />
+        <div className="recycling-turtle-bubbles" aria-hidden="true" data-reveal>
+          {Array.from({ length: 6 }, (_, index) => <span key={index} />)}
+        </div>
         <Wave name="header-wave" className="recycling-hero__top-wave" />
         <div className="recycling-shell recycling-hero__copy">
           <p className="recycling-hero__eyebrow">Protecting the sea we dive in</p>
@@ -47,13 +52,13 @@ export default function Recycling() {
         <div className="recycling-shell">
           <img className="recycling-ocean__fish" src={asset('fish-school.svg')} alt="" />
           <div className="recycling-ocean__intro">
-            <div>
+            <div data-reveal>
               <p className="recycling-eyebrow">Cleaner ocean</p>
               <h2 id="recycling-ocean-title">The Ocean is not a Bin</h2>
               <p className="recycling-ocean__summary">Plastic breaks into tiny pieces that marine life mistakes for food. Recycling at the source is the simplest way to stop it reaching the water.</p>
               <ul className="recycling-benefits">
-                {benefits.map(([title, description, icons]) => (
-                  <li key={title}>
+                {benefits.map(([title, description, icons], index) => (
+                  <li key={title} data-reveal style={{ '--delay': `${index * 65}ms` }}>
                     <span className={`recycling-benefits__icon${icons.length > 1 ? ' recycling-benefits__icon--people' : ''}`} aria-hidden="true">
                       {icons.map((icon) => <img src={asset(icon)} alt="" key={icon} />)}
                     </span>
@@ -63,7 +68,7 @@ export default function Recycling() {
               </ul>
             </div>
             <img className="recycling-ocean__photo" src={asset('litter-beneath-the-surface.png')}
-              alt="Discarded plastic rings and other litter drifting underwater" loading="lazy" />
+              alt="Discarded plastic rings and other litter drifting underwater" loading="lazy" data-reveal />
           </div>
           <OceanCleanup />
         </div>
@@ -73,12 +78,12 @@ export default function Recycling() {
         <img className="recycling-steps__water" src={asset('recycling-steps-water.png')} alt="" loading="lazy" />
         <Wave name="steps-wave-top" className="recycling-steps__top-wave" />
         <div className="recycling-shell">
-          <p className="recycling-eyebrow">How to recycle</p>
-          <h2 id="recycling-steps-title">Three simple steps</h2>
-          <p className="recycling-steps__intro">It takes a few minutes and makes a real difference.</p>
+          <p className="recycling-eyebrow" data-reveal>How to recycle</p>
+          <h2 id="recycling-steps-title" data-reveal>Three simple steps</h2>
+          <p className="recycling-steps__intro" data-reveal>It takes a few minutes and makes a real difference.</p>
           <ol className="recycling-card-grid recycling-steps__cards">
             {steps.map(([title, description], index) => (
-              <li key={title}>
+              <li key={title} data-reveal style={{ '--delay': `${index * 65}ms` }}>
                 <h3><span className="recycling-steps__number" aria-hidden="true">{index + 1}</span>{title}</h3>
                 <p>{description}</p>
               </li>
@@ -90,18 +95,18 @@ export default function Recycling() {
 
       <section className="recycling-impact" aria-labelledby="recycling-impact-title">
         <div className="recycling-shell">
-          <p className="recycling-eyebrow">Our impacts so far</p>
-          <h2 id="recycling-impact-title">Together, We are Making a Difference</h2>
+          <p className="recycling-eyebrow" data-reveal>Our impacts so far</p>
+          <h2 id="recycling-impact-title" data-reveal>Together, We are Making a Difference</h2>
           <dl className="recycling-card-grid recycling-impact__cards">
-            {impact.map(([number, label]) => (
-              <div key={label}><dt>{label}</dt><dd>{number}</dd></div>
+            {impact.map(([number, label], index) => (
+              <div key={label} data-reveal style={{ '--delay': `${index * 65}ms` }}><dt>{label}</dt><dd>{number}</dd></div>
             ))}
           </dl>
         </div>
       </section>
 
       <section className="recycling-booking" aria-labelledby="recycling-booking-title">
-        <div className="recycling-shell recycling-booking__card">
+        <div className="recycling-shell recycling-booking__card" data-reveal>
           <img className="recycling-booking__image" src={asset('booking-reef.png')} alt="" loading="lazy" />
           <img className="recycling-booking__icon" src={asset('calendar.svg')} width="62" height="61" alt="" />
           <div className="recycling-booking__copy">

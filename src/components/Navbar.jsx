@@ -2,6 +2,8 @@ import { useId, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import whaleTail from '../assets/whale-tail.png'
 import whaleTailWhite from '../assets/whale-tail-white.png'
+import { useShop } from '../equipment/Shop.jsx'
+import { AccountButton } from './AccountMenu.jsx'
 import './Navbar.css'
 
 const LINKS = [
@@ -14,7 +16,33 @@ const LINKS = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export default function Navbar({ active = false, accountControl }) {
+function ShopIcons({ onNavigate }) {
+  const { count, favorites, openWishlist, openAccount } = useShop()
+
+  return (
+    <div className="navbar__icons">
+      <button type="button" className="navbar__icon" aria-label={`Open wishlist, ${favorites.length} saved`} aria-haspopup="dialog"
+        onClick={(event) => { onNavigate(); openWishlist(event.currentTarget) }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z" />
+        </svg>
+        {favorites.length > 0 && <span className="navbar__badge">{favorites.length}</span>}
+      </button>
+      <NavLink className="navbar__icon" to="/cart" aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`} onClick={onNavigate}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1l1.7-6.8H6" />
+          <circle cx="9.5" cy="19.6" r="1.4" />
+          <circle cx="17.5" cy="19.6" r="1.4" />
+        </svg>
+        {count > 0 && <span className="navbar__badge">{count}</span>}
+      </NavLink>
+      <AccountButton cartCount={count} wishlistCount={favorites.length}
+        onOpen={(trigger) => { onNavigate(); openAccount(trigger) }} />
+    </div>
+  )
+}
+
+export default function Navbar({ active = false }) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const toggle = useRef(null)
@@ -67,7 +95,7 @@ export default function Navbar({ active = false, accountControl }) {
           BOOK YOUR DIVE
         </Link>
       </nav>
-      {accountControl && <div className="navbar__account" onClick={close}>{accountControl}</div>}
+      <ShopIcons onNavigate={close} />
     </header>
   )
 }

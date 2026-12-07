@@ -71,18 +71,18 @@
 }
 
 /* Links + button */
+/* On desktop the menu's children sit directly in the header row,
+   so the icons can go between the links and the book button */
 .navbar__menu {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2vw, 32px);
-  margin-inline-start: auto;
+  display: contents;
 }
 
 .navbar__links {
+  order: 1;
   display: flex;
   align-items: center;
   gap: clamp(12px, 1.6vw, 28px);
-  margin: 0;
+  margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -103,6 +103,7 @@
 }
 
 .navbar .navbar__book {
+  order: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -135,7 +136,7 @@
 }
 
 /* Hamburger (small screens only) */
-.navbar__toggle {
+.navbar .navbar__toggle {
   display: none;
   flex-direction: column;
   justify-content: center;
@@ -155,7 +156,60 @@
   background: var(--text);
 }
 
-.navbar__account { flex: none; }
+.navbar__icons {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.navbar .navbar__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.navbar__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navbar .navbar__icon:hover,
+.navbar .navbar__icon.active {
+  color: var(--orange);
+}
+
+.navbar__badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--orange);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
 .navbar :focus-visible, .footer :focus-visible { outline: 2px solid #087fa4; outline-offset: 3px; }
 
 @media (max-width: 1280px) {
@@ -165,9 +219,14 @@
 @media (max-width: 1190px) {
   .navbar { min-height: 76px; }
 
-  .navbar__toggle {
+  .navbar .navbar__toggle {
     display: flex;
     flex: none;
+    order: 3;
+  }
+
+  .navbar__icons {
+    order: 2;
     margin-inline-start: auto;
   }
 
@@ -196,6 +255,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
+    margin: 0;
   }
 
   .navbar__link {
@@ -220,6 +280,8 @@
 @media (max-width: 480px) {
   .navbar { gap: 8px; padding-inline: 12px; }
   .navbar__brand { gap: 8px; }
+  .navbar__icons { gap: 0; }
+  .navbar .navbar__icon { width: 36px; }
   .navbar__logo { width: 48px; height: 41px; }
   .navbar__name-main { font-size: 22px; }
   .navbar__name-sub { font-size: 11px; }

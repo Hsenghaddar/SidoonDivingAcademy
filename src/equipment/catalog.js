@@ -15,7 +15,6 @@ const figmaBundles = [
     name: 'Snorkeling Essentials',
     description: 'Everything you need to explore the surface.',
     contents: 'Mask + Snorkel + Fins',
-    price: 1999,
     details: 'A surface exploration set with a dive mask, a dry snorkel and a pair of fins.',
     items: ['aquapro-dive-mask', 'surge-dry-snorkel', 'oceanflex-fins'],
     specs: { Activity: 'Surface snorkeling', 'Included pieces': 'Mask, snorkel and fins' },
@@ -25,7 +24,6 @@ const figmaBundles = [
     name: 'Wetsuit Bundle',
     description: 'Stay warm and comfortable in all conditions.',
     contents: 'Wetsuit + Boots + Gloves + Bag',
-    price: 4999,
     details: 'Pair a full-length wetsuit with neoprene boots and gloves. Pack the set together in the included gear bag.',
     items: ['neowave-wetsuit', 'shore-neoprene-boots', 'grip-neoprene-gloves', 'deck-mesh-duffel'],
     specs: { Activity: 'Recreational diving', 'Included pieces': 'Wetsuit, boots, gloves and bag' },
@@ -35,36 +33,34 @@ const figmaBundles = [
     name: 'Full Dive Set',
     description: 'A complete set for certified divers.',
     contents: 'BCD + Regulator + Computer',
-    price: 3999,
     details: 'A jacket-style BCD, regulator and wrist computer bundled for certified recreational divers.',
     items: ['reef-jacket-bcd', 'deepair-regulator', 'depthline-computer'],
     specs: { Activity: 'Recreational scuba', 'Included pieces': 'BCD, regulator and computer' },
   },
 ]
 
-// The four original cards keep their approved Figma names, images, prices, ratings and review counts.
-// Their extended descriptions, specifications and availability are illustrative.
+// Prices are illustrative USD amounts in cents.
 const figmaProducts = [
   {
-    id: 'aquapro-dive-mask', name: 'AquaPro Dive Mask', brand: 'AquaPro', category: 'masks', price: 999, rating: 4, reviews: 24,
+    id: 'aquapro-dive-mask', name: 'AquaPro Dive Mask', brand: 'AquaPro', category: 'masks', price: 2500, rating: 4, reviews: 24,
     description: 'A low-profile recreational dive mask.',
     details: 'A soft skirt and adjustable strap sit close to the face, while blue trim frames the wide viewing area.',
     specs: { Lens: 'Tempered glass', Skirt: 'Silicone' },
   },
   {
-    id: 'oceanflex-fins', name: 'OceanFlex Fins', brand: 'OceanFlex', category: 'fins', price: 999, rating: 5, reviews: 18,
+    id: 'oceanflex-fins', name: 'OceanFlex Fins', brand: 'OceanFlex', category: 'fins', price: 3900, rating: 5, reviews: 18,
     description: 'Blue paddle fins for recreational diving.',
     details: 'Flexible blue blades and adjustable heel straps suit a recreational dive kit.',
     specs: { Blade: 'Paddle', Heel: 'Open with adjustable strap' },
   },
   {
-    id: 'neowave-wetsuit', name: 'NeoWave Wetsuit', brand: 'NeoWave', category: 'wetsuits', price: 1250, landingPrice: '$12.5', rating: 4, reviews: 32,
+    id: 'neowave-wetsuit', name: 'NeoWave Wetsuit', brand: 'NeoWave', category: 'wetsuits', price: 8900, rating: 4, reviews: 32,
     description: 'Full-coverage black and blue wetsuit.',
     details: 'Stretch panels at the shoulders and sides allow movement in a full-coverage neoprene suit.',
     specs: { Material: 'Neoprene', Cut: 'Full length' },
   },
   {
-    id: 'deepair-regulator', name: 'DeepAir Regulator', brand: 'DeepAir', category: 'regulators', price: 999, rating: 4, reviews: 12,
+    id: 'deepair-regulator', name: 'DeepAir Regulator', brand: 'DeepAir', category: 'regulators', price: 16500, rating: 4, reviews: 12,
     description: 'A recreational regulator with an analog gauge.',
     details: 'Includes a first stage, hose-mounted second stage and analog pressure gauge.',
     specs: { Type: 'Recreational scuba regulator', Gauge: 'Analog' },
@@ -75,7 +71,7 @@ import { demoProducts } from './demoProducts.js'
 
 const demoBundles = [
   {
-    id: 'beginner-diver-kit', name: 'Beginner Diver Kit', price: 7999,
+    id: 'beginner-diver-kit', name: 'Beginner Diver Kit',
     description: 'A simple kit for getting started in the water.',
     contents: 'Mask + Dry Snorkel + Fins',
     details: 'A clear-skirt mask, dry-top snorkel and short fins for practice sessions and surface exploration.',
@@ -83,7 +79,7 @@ const demoBundles = [
     specs: { Activity: 'Surface snorkeling', 'Included pieces': '3' },
   },
   {
-    id: 'advanced-diver-kit', name: 'Advanced Diver Kit', price: 94999,
+    id: 'advanced-diver-kit', name: 'Advanced Diver Kit',
     description: 'Three core pieces for a configurable scuba kit.',
     contents: 'Wing + Regulator + Computer',
     details: 'Combines a backplate and wing, a sealed regulator and a color wrist computer.',
@@ -91,7 +87,7 @@ const demoBundles = [
     specs: { Activity: 'Recreational scuba', 'Included pieces': '3' },
   },
   {
-    id: 'dive-accessories-kit', name: 'Dive Accessories Kit', price: 9999,
+    id: 'dive-accessories-kit', name: 'Dive Accessories Kit',
     description: 'Compact essentials for the gear bag.',
     contents: 'Torch + Marker Buoy + Dry Bag',
     details: 'A wrist-strap torch, surface marker with reel, and roll-top bag for keeping small items together.',
@@ -110,12 +106,19 @@ export const products = [
   })),
 ]
 
+export const productById = new Map(products.map((item) => [item.id, item]))
+const bundleDiscountPercent = 15
+
+function bundlePrice(items) {
+  const total = items.reduce((sum, id) => sum + productById.get(id).price, 0)
+  return Math.round(total * (100 - bundleDiscountPercent) / 100)
+}
+
 export const bundles = [
-  ...figmaBundles.map((bundle) => ({ ...bundle, image: `${bundle.id}.png`, featured: true, available: true })),
-  ...demoBundles.map((bundle) => ({ ...bundle, image: `demo/${bundle.id}.jpg`, featured: false, available: true })),
+  ...figmaBundles.map((bundle) => ({ ...bundle, price: bundlePrice(bundle.items), image: `${bundle.id}.png`, featured: true, available: true })),
+  ...demoBundles.map((bundle) => ({ ...bundle, price: bundlePrice(bundle.items), image: `demo/${bundle.id}.jpg`, featured: false, available: true })),
 ]
 
-export const productById = new Map(products.map((item) => [item.id, item]))
 export const shopItems = new Map([...products, ...bundles].map((item) => [item.id, item]))
 export const categoryName = (id) => categories.find((category) => category.id === id)?.name ?? 'All Equipment'
 

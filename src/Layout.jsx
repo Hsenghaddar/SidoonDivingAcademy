@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef } from 'react'
 
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
-import { ShopAccountControl } from './equipment/Shop.jsx'
 
 import './Layout.css'
 
@@ -32,10 +31,7 @@ export default function Layout() {
 
   return (
     <div className={isEquipment ? 'layout equipment-page' : 'layout'}>
-      <Navbar
-        active={WHITE_NAV_PAGES.includes(pathname)}
-        accountControl={<ShopAccountControl />}
-      />
+      <Navbar active={WHITE_NAV_PAGES.includes(pathname)} />
 
       <main className="layout__main">
         <Outlet />

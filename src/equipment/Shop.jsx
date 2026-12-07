@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { categoryName, formatPrice, productById, shopItems } from './catalog.js'
-import AccountMenu, { AccountButton } from '../components/AccountMenu.jsx'
 import { useAccount } from '../context/AccountContext.jsx'
 import { useStoredValue } from '../context/localStorage.js'
+import AccountMenu from '../components/AccountMenu.jsx'
 
 const ShopContext = createContext(null)
 const assetRoot = `${import.meta.env.BASE_URL}equipment/`
@@ -29,6 +30,7 @@ function validFavorites(value) {
 
 export function ShopProvider({ children }) {
   const { activeProfile } = useAccount()
+  const navigate = useNavigate()
   const owner = activeProfile?.id ?? 'guest'
   const legacy = activeProfile ? undefined : legacyKey
   const [savedCart, setCart] = useStoredValue(`sidoon-shop-v2:${owner}:cart`, {}, { legacyKey: legacy, legacyField: 'cart' })
@@ -93,7 +95,9 @@ export function ShopProvider({ children }) {
   const value = {
     cart, favorites, count, addToCart, toggleFavorite,
     openDetails: (item, trigger) => openPanel('details', trigger, item),
-    openCart: (trigger) => openPanel('cart', trigger),
+    changeQuantity, removeFromCart,
+    openCart: () => { close(); navigate('/cart') },
+    openWishlist: (trigger) => openPanel('wishlist', trigger),
     openAccount: (trigger) => openPanel('account', trigger),
   }
 
@@ -103,27 +107,19 @@ export function ShopProvider({ children }) {
       <div className="eq-shop-feedback" role="status" aria-atomic="true">{panel ? '' : currentNotice?.message}</div>
       {panel?.type === 'details' && <Details key={panel.item.id} item={panel.item} notice={currentNotice} close={close} trigger={panel.trigger}
         backToWishlist={panel.fromWishlist ? () => openPanel('wishlist', panel.trigger) : undefined} />}
-      {panel?.type === 'cart' && (
-        <Cart close={close} trigger={panel.trigger} changeQuantity={changeQuantity} removeFromCart={removeFromCart}
-          clearCart={() => setCart({})} />
-      )}
-      {panel?.type === 'account' && (
-        <Modal title="Local profiles" kind="account" close={close} trigger={panel.trigger}>
-          {(titleId) => <AccountMenu titleId={titleId} cartCount={count} wishlistCount={favorites.length}
-            openCart={() => openPanel('cart', panel.trigger)} openWishlist={() => openPanel('wishlist', panel.trigger)} />}
-        </Modal>
-      )}
       {panel?.type === 'wishlist' && (
         <Wishlist close={close} trigger={panel.trigger} notice={currentNotice}
           openDetails={(item) => openPanel('details', panel.trigger, item, true)} />
       )}
+      {panel?.type === 'account' && (
+        <Modal title="Local profiles" close={close} trigger={panel.trigger} kind="account">
+          {(titleId) => <AccountMenu titleId={titleId} cartCount={count} wishlistCount={favorites.length}
+            onAuthenticated={() => setPanel((current) => current === panel ? null : current)}
+            openCart={value.openCart} openWishlist={() => value.openWishlist(panel.trigger)} />}
+        </Modal>
+      )}
     </ShopContext.Provider>
   )
-}
-
-export function ShopAccountControl() {
-  const { count, favorites, openAccount } = useShop()
-  return <AccountButton onOpen={openAccount} cartCount={count} wishlistCount={favorites.length} />
 }
 
 export function FavoriteButton({ item, className = '' }) {
@@ -142,7 +138,7 @@ export function CartControl({ floating = false }) {
   if (floating && count === 0) return null
   return (
     <button type="button" className={`eq-cart-control${floating ? ' eq-cart-floating' : ''}`}
-      aria-label={`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`} onClick={(event) => openCart(event.currentTarget)}>
+      aria-label={`Open cart, ${count} ${count === 1 ? 'item' : 'items'}`} onClick={openCart}>
       <Artwork file="cart-icon.svg" /> Cart <span>{count}</span>
     </button>
   )
@@ -179,7 +175,7 @@ function Modal({ title, close, trigger, kind = 'details', children }) {
   }
 
   return (
-    <dialog ref={ref} className={`eq-dialog eq-dialog--${kind}${kind === 'cart' ? ' eq-drawer' : ''}`} aria-labelledby={titleId}
+    <dialog ref={ref} className={`eq-dialog eq-dialog--${kind}`} aria-labelledby={titleId}
       onCancel={(event) => { event.preventDefault(); close() }}
       onPointerDown={(event) => { pointerStartedOutside.current = isBackdrop(event) }}
       onClick={(event) => { if (pointerStartedOutside.current && isBackdrop(event)) close() }}>
@@ -239,50 +235,6 @@ function Details({ item, notice, close, trigger, backToWishlist }) {
             <p className="eq-modal-notice" role="status">{notice?.message ?? ''}</p>
           </div>
         </div>
-      )}
-    </Modal>
-  )
-}
-
-function Cart({ close, trigger, changeQuantity, removeFromCart, clearCart }) {
-  const { cart, count } = useShop()
-  const entries = Object.entries(cart)
-  const subtotal = entries.reduce((total, [id, quantity]) => total + shopItems.get(id).price * quantity, 0)
-
-  return (
-    <Modal title="Your Cart" close={close} trigger={trigger} kind="cart">
-      {(titleId, title) => (
-        <>
-          <h2 id={titleId}>{title}</h2>
-          <p>{count} {count === 1 ? 'item' : 'items'}</p>
-          {entries.length > 0 ? (
-            <ul className="eq-cart-lines">
-              {entries.map(([id, quantity]) => {
-                const item = shopItems.get(id)
-                return (
-                  <li key={id}>
-                    <Artwork file={item.image} />
-                    <div>
-                      <h3>{item.name}</h3>
-                      <p>{formatPrice(item.price)} each</p>
-                      <Quantity label={`${item.name} quantity`} min={0} quantity={quantity}
-                        decrease={() => changeQuantity(id, -1)} increase={() => changeQuantity(id, 1)} />
-                    </div>
-                    <div>
-                      <strong>{formatPrice(item.price * quantity)}</strong>
-                      <button type="button" className="eq-text-button" aria-label={`Remove ${item.name}`} onClick={() => removeFromCart(id)}>Remove</button>
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-          ) : <p className="eq-empty">Your cart is empty.</p>}
-          <p className="eq-subtotal"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></p>
-          <div className="eq-drawer-actions">
-            <button type="button" className="eq-primary" onClick={close}>Continue Shopping</button>
-            {count > 0 && <button type="button" className="eq-text-button" onClick={clearCart}>Clear Cart</button>}
-          </div>
-        </>
       )}
     </Modal>
   )

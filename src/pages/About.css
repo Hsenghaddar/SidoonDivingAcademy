@@ -25,6 +25,7 @@
 .about-page a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .about-shell { width: var(--about-content); margin-inline: auto; }
 .about-wave { display: block; width: 100%; height: auto; pointer-events: none; }
+.about-page img[data-photo-ready='false'] { visibility: hidden; }
 
 .about-hero {
   position: relative;
@@ -220,13 +221,37 @@ body:has(.about-page) .eq-dialog .eq-heart-icon { position: absolute; width: 19p
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .about-community__list li:hover .about-community__photo img { transform: scale(1.035); }
+  .about-page.is-animated :is(.about-values__list, .about-community__list) .is-visible:hover {
+    translate: 0 -3px;
+    box-shadow: 0 9px 24px #032f4624;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .about-hero__content { animation: about-hero-in 660ms ease-out both; }
-  .about-enter { animation: about-rise 460ms ease-out; }
+  .about-hero__image { animation: about-hero-photo 2.3s cubic-bezier(.16, .78, .3, 1) both; }
+  .about-hero__content > *, .about-copy.is-visible > * { animation: about-rise 560ms ease-out both; }
+  .about-hero__content > :nth-child(2), .about-copy.is-visible > :nth-child(2) { animation-delay: 70ms; }
+  .about-hero__content > :nth-child(3), .about-copy.is-visible > :nth-child(3) { animation-delay: 140ms; }
+  .about-hero__content > :nth-child(n + 4), .about-copy.is-visible > :nth-child(n + 4) { animation-delay: 210ms; }
+  .about-stats__grid .is-visible dd { animation: about-rise 700ms ease-out; }
+  .about-booking__card.is-visible .about-booking__link { animation: about-rise 650ms 150ms ease-out both; }
+  .about-hero .about-wave { animation: about-wave-settle 2s ease-out; }
+  .about-page.is-animated :is(.about-values__list, .about-community__list) .is-visible {
+    transition: translate 220ms ease-out, box-shadow 220ms ease-out,
+      opacity 650ms var(--delay, 0ms) ease-out, transform 650ms var(--delay, 0ms) ease-out;
+  }
+  .about-page.is-animated [data-reveal]:focus-within { opacity: 1; transform: none; }
+  @supports (animation-timeline: scroll()) {
+    .about-hero__image {
+      animation: about-hero-photo 2.3s cubic-bezier(.16, .78, .3, 1) both, about-hero-parallax linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px 690px;
+    }
+  }
 }
-@keyframes about-hero-in { from { opacity: .7; transform: translateY(9px); } }
-@keyframes about-rise { from { opacity: .82; transform: translateY(10px); } }
+@keyframes about-hero-photo { from { transform: scale(1.045) translateY(-4px); } }
+@keyframes about-hero-parallax { to { translate: 0 10px; scale: 1.04; } }
+@keyframes about-rise { from { opacity: .55; transform: translateY(9px); } }
+@keyframes about-wave-settle { from { translate: 0 4px; } }
 
 @media (max-width: 960px) {
   .about-page { --about-content: min(91%, 1240px); }

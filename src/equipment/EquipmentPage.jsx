@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
-import { bundles, categories, categoryName, equipmentPaths, filterProducts, formatPrice, products } from './catalog.js'
+import { useRef, useState, useSyncExternalStore } from 'react'
+import { bundles, categories, categoryName, equipmentPaths, filterProducts, formatPrice, productById, products } from './catalog.js'
 import { Artwork, CartControl, FavoriteButton, useShop } from './Shop.jsx'
+import useReveal from '../hooks/useReveal.js'
 import './equipment.css'
 
 function EquipmentHero({ query, onQueryChange, onSearch }) {
@@ -15,7 +16,7 @@ function EquipmentHero({ query, onQueryChange, onSearch }) {
       <div className="eq-hero-tint" />
       <div className="eq-hero-content">
         <p className="eq-hero-kicker">DIVE EQUIPMENT</p>
-        <h1 id="equipment-title">Quality Gear<br />for Every Adventure</h1>
+        <h1 id="equipment-title">Quality <span>Gear<br />for Every Adventure</span></h1>
         <p className="eq-hero-description">Find high-quality diving equipment to keep you safe, comfortable, and ready to explore the underwater world.</p>
         <form className="eq-search" role="search" onSubmit={submitSearch}>
         <input
@@ -91,7 +92,9 @@ export function BundleCard({ bundle, catalog = false }) {
   return (
     <article className="eq-bundle-card" data-bundle={bundle.id}>
       <div className="eq-bundle-media">
-        <Artwork className="eq-bundle-photo" file={bundle.image} />
+        <div className="eq-bundle-image">
+          <Artwork className="eq-bundle-photo" file={bundle.image} loading="lazy" />
+        </div>
         <Artwork className="eq-wave eq-bundle-wave" file="white-wavy-image-divider.svg" />
       </div>
       <div className="eq-bundle-body">
@@ -101,7 +104,7 @@ export function BundleCard({ bundle, catalog = false }) {
         <div className="eq-bundle-purchase">
           <p className="eq-bundle-price">{formatPrice(bundle.price)}</p>
           <button type="button" className="eq-bundle-button" aria-label={`View ${bundle.name} bundle`} onClick={(event) => openDetails(bundle, event.currentTarget)}>
-            View Bundle →
+            View Bundle
           </button>
         </div>
       </div>
@@ -111,6 +114,7 @@ export function BundleCard({ bundle, catalog = false }) {
 }
 
 function FeaturedBundles() {
+  const carousel = useCarousel(bundles, true)
   return (
     <section className="eq-bundles" aria-labelledby="equipment-bundles">
       {bundleArtwork.map(({ file, ...position }) => (
@@ -121,31 +125,35 @@ function FeaturedBundles() {
           <h2 id="equipment-bundles">Featured Bundles</h2>
           <p>Complete sets for a better and easier diving experience.</p>
         </div>
-        <a className="eq-view-bundles" href={equipmentPaths.bundles}>View All Bundle →</a>
+        <div className="eq-carousel-heading-actions">
+          <CarouselControls label="bundles" {...carousel} />
+          <a className="eq-view-bundles" href={equipmentPaths.bundles}>View All Bundles →</a>
+        </div>
       </div>
-      <div className="eq-bundle-grid" id="bundle-list">
-        {bundles.filter((bundle) => bundle.featured).map((bundle) => <BundleCard key={bundle.id} bundle={bundle} />)}
+      <div className="eq-bundle-reveal" data-reveal>
+        <div className="eq-bundle-grid" key={carousel.offset} data-direction={carousel.direction}>
+          {carousel.visible.map((bundle) => <BundleCard key={bundle.id} bundle={bundle} />)}
+        </div>
       </div>
     </section>
   )
 }
 
-export function ProductCard({ product, catalog = false }) {
+export function ProductCard({ product, reveal = false }) {
   const { addToCart, openDetails } = useShop()
   const { id, name, price, rating, reviews } = product
   const stars = Math.round(rating)
-  const displayPrice = catalog ? formatPrice(price) : product.landingPrice ?? formatPrice(price)
 
   return (
-    <article className="eq-product-card" data-product={id}>
+    <article className="eq-product-card" data-product={id} data-reveal={reveal ? '' : undefined}>
       <button type="button" className="eq-product-photo" aria-label={`View ${name} details`} onClick={(event) => openDetails(product, event.currentTarget)}>
-        <Artwork file={product.image} />
+        <Artwork file={product.image} loading="lazy" />
       </button>
       <FavoriteButton item={product} />
       <h3><button type="button" onClick={(event) => openDetails(product, event.currentTarget)}>{name}</button></h3>
       <div className="eq-product-purchase">
         <div>
-          <p className="eq-product-price">{displayPrice}</p>
+          <p className="eq-product-price">{formatPrice(price)}</p>
           <p className="eq-product-rating" role="img" aria-label={`${rating} out of 5 stars, ${reviews} reviews`}>
             <span className="eq-stars" aria-hidden="true">{'★'.repeat(stars)}{'☆'.repeat(5 - stars)}</span>
             <span className="eq-review-count" aria-hidden="true">({reviews})</span>
@@ -160,24 +168,76 @@ export function ProductCard({ product, catalog = false }) {
   )
 }
 
-const popularProducts = products.filter((product) => product.popular)
+const landingProducts = [
+  ...products.filter((product) => product.featured),
+  ...[
+    'surge-dry-snorkel', 'reef-jacket-bcd', 'signal-color-computer', 'reef-capture-camera',
+    'beam-dive-torch', 'grip-neoprene-gloves', 'shore-neoprene-boots', 'pelagic-5-wetsuit',
+  ].map((id) => productById.get(id)),
+]
+const popularProducts = [...new Set([...landingProducts, ...products.filter((product) => product.popular)])]
 const defaultFilters = { category: 'all', query: '' }
-const pageSize = 4
+const carouselBreakpoints = [355, 650, 920, 1100].map((width) => window.matchMedia(`(max-width: ${width}px)`))
+
+function watchCarouselWidth(listener) {
+  carouselBreakpoints.forEach((query) => query.addEventListener('change', listener))
+  return () => carouselBreakpoints.forEach((query) => query.removeEventListener('change', listener))
+}
+
+function carouselWidth() {
+  return carouselBreakpoints.findIndex((query) => query.matches)
+}
+
+function useCarousel(items, isBundle = false) {
+  const size = useSyncExternalStore(watchCarouselWidth, carouselWidth)
+  const perView = (isBundle ? [3, 1, 1, 2, 3] : [4, 1, 2, 2, 3])[size + 1]
+  const [position, setPosition] = useState({ page: 0, direction: 0 })
+  const lastOffset = Math.max(0, items.length - perView)
+  const pageCount = Math.max(1, Math.ceil(items.length / perView))
+  const page = Math.min(position.page, pageCount - 1)
+  const offset = Math.min(page * perView, lastOffset)
+
+  function move(direction) {
+    setPosition({ page: (page + direction + pageCount) % pageCount, direction })
+  }
+
+  return { offset, direction: position.direction, visible: items.slice(offset, offset + perView), multiple: lastOffset > 0, move }
+}
+
+function CarouselControls({ label, multiple, move }) {
+  if (!multiple) return null
+  return (
+    <div className="eq-carousel-controls">
+      <button type="button" aria-label={`Previous ${label}`} onClick={() => move(-1)}>
+        <Artwork file="carousel-arrow-circle.svg" /><span aria-hidden="true">&lt;</span>
+      </button>
+      <button type="button" aria-label={`Next ${label}`} onClick={() => move(1)}>
+        <Artwork file="carousel-arrow-circle.svg" /><span aria-hidden="true">&gt;</span>
+      </button>
+    </div>
+  )
+}
+
+function PopularProductGrid({ products, direction }) {
+  const grid = useReveal()
+  return (
+    <div className="eq-product-grid" ref={grid} data-direction={direction}>
+      {products.map((product) => <ProductCard key={product.id} product={product} reveal />)}
+      {products.length === 0 && (
+        <div className="eq-empty eq-search-empty">
+          <h3>No equipment matches your search</h3>
+          <p>Try a product name, brand, or category, or clear the filters to see popular equipment.</p>
+        </div>
+      )}
+    </div>
+  )
+}
 
 function PopularEquipment({ filters, clearFilters, headingRef }) {
-  const [{ offset, direction, turn }, setCarousel] = useState({ offset: 0, direction: 0, turn: 0 })
   const filtered = filters.category !== 'all' || Boolean(filters.query)
   const items = filtered ? filterProducts(filters) : popularProducts
-  const visible = Array.from({ length: Math.min(items.length, pageSize) }, (_, index) => items[(offset + index) % items.length])
+  const carousel = useCarousel(items)
   const heading = filters.query ? 'Search Results' : filtered ? categoryName(filters.category) : 'Popular Equipment'
-
-  function rotate(direction) {
-    setCarousel((current) => ({
-      offset: (current.offset + direction + items.length) % items.length,
-      direction,
-      turn: current.turn + 1,
-    }))
-  }
 
   return (
     <section className={filtered ? 'eq-popular eq-popular-filtered' : 'eq-popular'} aria-labelledby="equipment-products">
@@ -185,36 +245,19 @@ function PopularEquipment({ filters, clearFilters, headingRef }) {
       <div className="eq-section-heading">
         <div>
           <h2 id="equipment-products" ref={headingRef} tabIndex={-1}>{heading}</h2>
-          <div className="eq-results-toolbar">
-            <a className="eq-view-products" href={equipmentPaths.products}>View All Products →</a>
-            {filtered && (
-              <div className="eq-results-summary">
-                <p role="status">{items.length} {items.length === 1 ? 'product' : 'products'}</p>
-                <button type="button" className="eq-text-button" onClick={clearFilters}>Clear filters</button>
-              </div>
-            )}
-          </div>
+          {filtered && (
+            <div className="eq-results-summary">
+              <p role="status">{items.length} {items.length === 1 ? 'product' : 'products'}</p>
+              <button type="button" className="eq-text-button" onClick={clearFilters}>Clear filters</button>
+            </div>
+          )}
         </div>
-        {items.length > pageSize && (
-          <div className="eq-carousel-controls">
-            <button type="button" aria-label="Previous products" onClick={() => rotate(-1)}>
-              <Artwork file="carousel-arrow-circle.svg" /><span aria-hidden="true">&lt;</span>
-            </button>
-            <button type="button" aria-label="Next products" onClick={() => rotate(1)}>
-              <Artwork file="carousel-arrow-circle.svg" /><span aria-hidden="true">&gt;</span>
-            </button>
-          </div>
-        )}
+        <div className="eq-carousel-heading-actions">
+          <CarouselControls label="products" {...carousel} />
+          <a className="eq-view-products" href={equipmentPaths.products}>View All Products →</a>
+        </div>
       </div>
-      <div className="eq-product-grid" key={turn} data-direction={direction}>
-        {visible.map((product) => <ProductCard key={product.id} product={product} />)}
-        {items.length === 0 && (
-          <div className="eq-empty eq-search-empty">
-            <h3>No equipment matches your search</h3>
-            <p>Try a product name, brand, or category, or clear the filters to see popular equipment.</p>
-          </div>
-        )}
-      </div>
+      <PopularProductGrid key={carousel.offset + ':' + carousel.visible.length} products={carousel.visible} direction={carousel.direction} />
     </section>
   )
 }
@@ -232,7 +275,7 @@ function EquipmentCTA() {
         <p className="eq-cta-description">From essential gear to advanced equipment, find everything you need for a safer and more enjoyable underwater experience.</p>
         <a className="eq-shop" href={equipmentPaths.products}>
           <Artwork file="shop-button-background.svg" />
-          <span>Shop All Equipment   →</span>
+          <span>Shop All Equipment </span>
         </a>
       </div>
       <Artwork className="eq-reef-bubbles" file="reef-bubbles.svg" />
@@ -241,6 +284,7 @@ function EquipmentCTA() {
 }
 
 export default function EquipmentPage() {
+  const page = useReveal()
   const [filters, setFilters] = useState(() => window.history.state?.equipmentFilters ?? defaultFilters)
   const [query, setQuery] = useState(filters.query)
   const headingRef = useRef(null)
@@ -267,7 +311,7 @@ export default function EquipmentPage() {
 
   return (
     <>
-      <main>
+      <main ref={page}>
         <EquipmentHero query={query} onQueryChange={updateQuery}
           onSearch={(query) => applyFilters({ category: 'all', query })} />
         <EquipmentCategories selected={filters.category} onSelect={(category) => applyFilters({ category, query: '' })} />

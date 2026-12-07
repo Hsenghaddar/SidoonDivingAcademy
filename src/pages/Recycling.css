@@ -56,6 +56,7 @@
 .recycling-hero__top-wave { top: -1px; }
 .recycling-hero__aqua-wave { bottom: -6px; }
 .recycling-hero__pale-wave { bottom: -1px; }
+.recycling-turtle-bubbles { display: none; }
 
 .recycling-ocean { position: relative; padding: clamp(58px, 8vw, 135px) 0 clamp(48px, 6.4vw, 92px); }
 .recycling-ocean > .recycling-shell { position: relative; }
@@ -181,12 +182,76 @@ body:has(.recycling-page) .eq-dialog .eq-close { position: absolute; top: 10px; 
 body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-radius: 24px; background: #ff9500; color: #073b57; font-weight: 600; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .recycling-steps__cards li:hover, .recycling-impact__cards div:hover { transform: translateY(-4px); box-shadow: 0 11px 28px #073b572b; }
+  .recycling-page.is-animated .recycling-card-grid .is-visible:hover { transform: translateY(-4px); box-shadow: 0 11px 28px #073b572b; }
+  .recycling-page.is-animated .recycling-ocean__photo.is-visible:hover { transform: scale(1.012); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .recycling-hero__copy { animation: recycling-hero-enter .7s ease-out; }
+  .recycling-hero__image { animation: recycling-current 3.2s cubic-bezier(.2, .7, .3, 1) both; }
+  .recycling-turtle-bubbles {
+    display: block;
+    position: absolute;
+    inset: 9% 3% auto auto;
+    width: 17%;
+    height: 35%;
+    pointer-events: none;
+  }
+  .recycling-turtle-bubbles span {
+    position: absolute;
+    bottom: var(--start, 0%);
+    left: var(--x, 15%);
+    width: clamp(5px, var(--size, 1vw), 15px);
+    aspect-ratio: 1;
+    border: 1px solid #d4fbff80;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 26%, #f3ffffc9 0%, transparent 27%);
+    box-shadow: inset -1px -1px 3px #a3eafb52;
+    opacity: 0;
+  }
+  .recycling-turtle-bubbles.is-visible span {
+    animation: recycling-bubble-rise var(--time, 2.7s) var(--wait, .24s) ease-out both;
+  }
+  .recycling-turtle-bubbles span:nth-child(2) { --x: 34%; --start: 13%; --size: .55vw; --wait: .45s; --drift: -9px; }
+  .recycling-turtle-bubbles span:nth-child(3) { --x: 53%; --start: 5%; --size: .78vw; --wait: .62s; --time: 2.3s; }
+  .recycling-turtle-bubbles span:nth-child(4) { --x: 64%; --start: 20%; --size: .45vw; --wait: .2s; --drift: 9px; }
+  .recycling-turtle-bubbles span:nth-child(5) { --x: 76%; --start: 14%; --size: .92vw; --wait: .78s; --time: 2.3s; }
+  .recycling-turtle-bubbles span:nth-child(6) { --x: 92%; --start: 25%; --size: .58vw; --wait: .35s; --drift: -7px; }
+  .recycling-hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: '';
+    pointer-events: none;
+    background:
+      radial-gradient(circle, #f1ffff72 0 1px, transparent 2px) 12% 0 / 143px 141px,
+      radial-gradient(circle, #d8f8fb70 0 1px, transparent 2px) 0 37% / 109px 97px,
+      conic-gradient(from 151deg at 69% -14%, transparent, #c9fbfa42 18deg, transparent 29deg);
+    animation: recycling-water-light 8s ease-in-out infinite alternate;
+  }
+  .recycling-hero__aqua-wave { animation: recycling-wave-settle 3s ease-in-out 2; }
+  .recycling-ocean__fish { animation: recycling-fish-drift 5s ease-in-out 2; }
+  .recycling-ocean__photo.is-visible { animation: recycling-photo 720ms ease-out; }
+  .recycling-page.is-animated .recycling-card-grid [data-reveal] {
+    transition: box-shadow 250ms ease-out, opacity 650ms var(--delay, 0ms) ease-out,
+      transform 650ms var(--delay, 0ms) ease-out;
+  }
+  .recycling-steps__number, .recycling-impact dd { transform-origin: center; }
+  .recycling-card-grid .is-visible :is(.recycling-steps__number, dd),
+  .recycling-booking__card.is-visible .recycling-booking__link { animation: recycling-hero-enter 660ms 100ms ease-out both; }
+  .recycling-page.is-animated [data-reveal]:focus-within { opacity: 1; transform: none; }
 }
 @keyframes recycling-hero-enter { from { transform: translateY(10px); opacity: .8; } }
+@keyframes recycling-current { from { transform: scale(1.04) translateY(-4px); } }
+@keyframes recycling-bubble-rise {
+  0% { transform: translate(-3px, 0) scale(.8); opacity: 0; }
+  24% { opacity: .72; }
+  55% { transform: translate(var(--drift, 6px), -42px) scale(1); }
+  100% { transform: translate(1px, -100px) scale(1.1); opacity: 0; }
+}
+@keyframes recycling-water-light { from { opacity: .14; } to { opacity: .36; translate: 6px 4px; } }
+@keyframes recycling-wave-settle { 50% { translate: 0 -3px; } }
+@keyframes recycling-fish-drift { 50% { translate: 5px -3px; } }
+@keyframes recycling-photo { from { clip-path: inset(0 0 10% 0 round 16px); } to { clip-path: inset(0 0 0 round 16px); } }
 
 @media (max-width: 900px) {
   .recycling-page { --recycle-width: min(91%, 1280px); }
@@ -197,6 +262,7 @@ body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-ra
 @media (max-width: 660px) {
   .recycling-hero { min-height: clamp(445px, 67svh, 560px); padding-block: 48px 74px; }
   .recycling-hero__image { object-position: 48% center; }
+  .recycling-turtle-bubbles { height: 22%; }
   .recycling-hero::before { background: linear-gradient(90deg, #07304ed9, #073b5763 83%); }
   .recycling-hero__copy > p:last-child { max-width: 33ch; }
   .recycling-ocean__intro, .recycling-card-grid, .recycling-booking__card { grid-template-columns: minmax(0, 1fr); }
