@@ -5,15 +5,13 @@
   background: linear-gradient(165deg, #f5fefe, #e8f9fc 58%, #d9f1f7);
 }
 
-.eq-breadcrumb, .eq-catalog-title, .eq-catalog-tabs, .eq-catalog-summary {
+.eq-catalog-title, .eq-catalog-tabs, .eq-catalog-summary {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.eq-breadcrumb { color: var(--eq-muted); font-size: 14px; }
-.eq-breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
-.eq-catalog-title { flex-wrap: wrap; justify-content: space-between; margin: 14px 0 22px; }
+.eq-catalog-title { flex-wrap: wrap; justify-content: space-between; margin: 35px 0 22px; }
 .eq-catalog-title h1 { font-size: clamp(27px, 4vw, 48px); line-height: 1.13; }
 .eq-catalog-tabs { flex-wrap: wrap; margin-bottom: 24px; }
 

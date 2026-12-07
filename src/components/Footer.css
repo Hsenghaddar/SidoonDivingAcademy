@@ -92,7 +92,7 @@
 
 .footer__columns {
   display: flex;
-  gap: 35px;
+  gap: 60px;
 }
 
 .footer__list {
@@ -221,7 +221,7 @@
   }
 
   .footer__brand { width: auto; }
-  .footer__columns { gap: 24px; }
+  .footer__columns { gap: 40px; }
   .footer__list:first-child { width: auto; }
   .footer__list a { font-size: 14px; letter-spacing: 0.6px; white-space: nowrap; }
   .footer__social { gap: 12px; }
@@ -299,7 +299,7 @@
   .footer__columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 16px;
+    gap: 0 28px;
   }
 
   .footer__list a { display: inline-block; padding: 3px 0; font-size: 14px; line-height: 22px; letter-spacing: 0.3px; }

@@ -89,9 +89,6 @@ export function CatalogView({ type }) {
 
   return (
     <main className="eq-catalog">
-      <nav className="eq-breadcrumb" aria-label="Breadcrumb">
-        <a href={equipmentPaths.landing}>Equipment</a><span aria-hidden="true">/</span><span aria-current="page">{productView ? 'Products' : 'Bundles'}</span>
-      </nav>
       <div className="eq-catalog-title">
         <h1>{title}</h1>
         <CartControl />

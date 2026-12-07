@@ -96,6 +96,7 @@ export function ShopProvider({ children }) {
     cart, favorites, count, addToCart, toggleFavorite,
     openDetails: (item, trigger) => openPanel('details', trigger, item),
     changeQuantity, removeFromCart,
+    clearCart: () => setCart({}),
     openCart: () => { close(); navigate('/cart') },
     openWishlist: (trigger) => openPanel('wishlist', trigger),
     openAccount: (trigger) => openPanel('account', trigger),

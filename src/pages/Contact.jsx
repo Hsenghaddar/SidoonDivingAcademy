@@ -114,7 +114,6 @@ export default function Contact() {
         <img className="contact-hero__photo" src={asset('contact/hero.png')} alt="" />
         <div className="contact-hero__tint" />
         <div className="contact-shell contact-hero__copy">
-          <p className="contact-hero__crumbs"><Link to="/">Home</Link>  /  Contact us</p>
           <p className="contact-eyebrow">CONTACT US</p>
           <h1 id="contact-title">Let’s talk about<br />your next dive.</h1>
           <p className="contact-hero__text">A question, a first dive, or a new adventure.{' '}<br />Your underwater journey starts with a conversation.</p>

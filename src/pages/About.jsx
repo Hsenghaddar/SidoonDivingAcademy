@@ -42,9 +42,6 @@ export default function About() {
       <section className="about-hero" aria-labelledby="about-title">
         <img className="about-hero__image" src={asset('underwater-hero.png')} alt="" fetchPriority="high" />
         <div className="about-shell about-hero__content">
-          <nav className="about-breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">About us</span>
-          </nav>
           <p className="about-eyebrow">About the academy</p>
           <h1 id="about-title">More than diving.<br />A deeper connection.</h1>
           <p className="about-hero__description">To the sea. To each other. To a world worth protecting.<br />Get to know Sidon Diving Academy.</p>
