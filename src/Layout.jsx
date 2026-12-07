@@ -37,7 +37,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <Footer showWave={!isEquipment} />
+      <Footer showWave={!isEquipment && pathname !== '/'} />
     </div>
   )
 }
