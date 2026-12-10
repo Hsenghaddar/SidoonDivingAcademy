@@ -74,6 +74,8 @@
 .explore-sites__waves > img { grid-area: 1 / 1; }
 .explore-sites__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 34px); }
 .explore-site {
+  display: flex;
+  flex-direction: column;
   min-height: 440px;
   overflow: clip;
   padding-bottom: 24px;
@@ -87,6 +89,8 @@
 .explore-site__divider { position: absolute; inset: auto 0 -22px; width: 100%; height: auto; }
 .explore-site h3 { position: relative; margin: 10px 34px 0; font-size: 1.25rem; font-weight: 600; }
 .explore-site p { margin: 4px 34px 0 33px; color: var(--explore-muted); font-size: .875rem; line-height: 1.5; }
+.explore-site__book { align-self: flex-start; margin: auto 34px 0; padding-top: 14px; color: #087d97; font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.explore-site__book:hover { color: var(--explore-navy); text-decoration: underline; }
 
 /* ---------- Marine life ---------- */
 .explore-life { padding-block: clamp(48px, 5vw, 67px) clamp(110px, 11vw, 163px); }

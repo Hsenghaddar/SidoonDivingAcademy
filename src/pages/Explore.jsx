@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
 import './Explore.css'
 
@@ -104,6 +105,7 @@ export default function Explore() {
                 </div>
                 <h3>{name}</h3>
                 <p>{text}</p>
+                <Link className="explore-site__book" to={`/book?item=boat-trip&site=${name}`}>Book a dive here →</Link>
               </li>
             ))}
           </ul>

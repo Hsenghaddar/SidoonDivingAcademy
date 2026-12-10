@@ -12,10 +12,10 @@ const features = [
 ]
 
 const courses = [
-  { title: 'Discover Scuba', level: 'Beginner', image: 'course-discover-scuba.png', text: 'Try diving with an instructor at your side. No experience needed.', tags: ['Pool + sea', 'No certification'], price: '20$ Per hour' },
-  { title: 'Open Water Diver', level: 'Beginner', image: 'course-open-water.png', text: 'Your first certification. Learn the skills to dive independently.', tags: ['Theory + pool + sea', 'No certification'], price: '30$ Per hour' },
-  { title: 'Advanced Open Water', level: 'Intermediate', image: 'course-advanced.png', text: 'Go deeper and build confidence with navigation and deep dives.', tags: ['Deep dive', 'Navigation'], price: '20$ Per hour' },
-  { title: 'Rescue & Specialties', level: 'Advanced', image: 'course-rescue.png', text: 'Handle emergencies and explore wrecks, night dives and more.', tags: ['Rescue', 'Specialties'], price: '50$ Per hour' },
+  { title: 'Discover Scuba', booking: 'discover-scuba', level: 'Beginner', image: 'course-discover-scuba.png', text: 'Try diving with an instructor at your side. No experience needed.', tags: ['Pool + sea', 'No certification'], price: '20$ Per hour' },
+  { title: 'Open Water Diver', booking: 'open-water', level: 'Beginner', image: 'course-open-water.png', text: 'Your first certification. Learn the skills to dive independently.', tags: ['Theory + pool + sea', 'No certification'], price: '30$ Per hour' },
+  { title: 'Advanced Open Water', booking: 'advanced', level: 'Intermediate', image: 'course-advanced.png', text: 'Go deeper and build confidence with navigation and deep dives.', tags: ['Deep dive', 'Navigation'], price: '20$ Per hour' },
+  { title: 'Rescue & Specialties', booking: 'rescue', level: 'Advanced', image: 'course-rescue.png', text: 'Handle emergencies and explore wrecks, night dives and more.', tags: ['Rescue', 'Specialties'], price: '50$ Per hour' },
 ]
 
 const steps = [
@@ -25,12 +25,12 @@ const steps = [
   ['Lead the way', 'Rescue and beyond.'],
 ]
 
-// [title, text, icon files]
+// [title, text, icon files, booking page item]
 const services = [
-  ['Equipment rental', 'Mask, fins, wetsuit and regulator, fitted for you.', ['icon-rental-a.svg', 'icon-rental-b.svg']],
-  ['Tank fills', 'Air and nitrox fills for certified divers.', ['icon-tank.svg']],
-  ['Boat trips', 'Guided trips to the best dive sites along the coast.', ['icon-boat.svg']],
-  ['Private guides', 'A dedicated guide for photography, families or groups.', ['icon-guide.svg']],
+  ['Equipment rental', 'Mask, fins, wetsuit and regulator, fitted for you.', ['icon-rental-a.svg', 'icon-rental-b.svg'], 'equipment-rental'],
+  ['Tank fills', 'Air and nitrox fills for certified divers.', ['icon-tank.svg'], 'tank-fills'],
+  ['Boat trips', 'Guided trips to the best dive sites along the coast.', ['icon-boat.svg'], 'boat-trip'],
+  ['Private guides', 'A dedicated guide for photography, families or groups.', ['icon-guide.svg'], 'private-guide'],
 ]
 
 function Wave({ name, className = '' }) {
@@ -102,7 +102,7 @@ export default function Courses() {
                   </ul>
                   <div className="courses-card__footer">
                     <span>{course.price}</span>
-                    <Link className="courses-book" to="/book">Book</Link>
+                    <Link className="courses-book" to={`/book?item=${course.booking}`}>Book</Link>
                   </div>
                 </div>
               </li>
@@ -139,14 +139,14 @@ export default function Courses() {
             <p className="courses-intro courses-intro--wide">Already certified? Book the extras that make your day on the water easy.</p>
           </div>
           <ul className="courses-grid">
-            {services.map(([title, text, icons], index) => (
+            {services.map(([title, text, icons, booking], index) => (
               <li className="courses-service" key={title} data-reveal style={{ '--delay': `${index * 65}ms` }}>
                 <span className={`courses-icon-box${icons.length > 1 ? ' courses-icon-box--rental' : ''}`} aria-hidden="true">
                   {icons.map((icon) => <img src={asset(icon)} alt="" key={icon} />)}
                 </span>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <Link className="courses-book" to="/book">Book</Link>
+                <Link className="courses-book" to={`/book?item=${booking}`}>Book</Link>
               </li>
             ))}
           </ul>
