@@ -32,8 +32,8 @@ export default function Recycling() {
   const page = useReveal()
   return (
     <div className="recycling-page" ref={page}>
-      <section className="recycling-hero" aria-labelledby="recycling-title">
-        <img className="recycling-hero__image" src={asset('turtle-recycling-hero.png')} alt="" fetchPriority="high" />
+      <section className="recycling-hero motion-discovery" aria-labelledby="recycling-title">
+        <img className="recycling-hero__image motion-discovery-image" src={asset('turtle-recycling-hero.png')} alt="" fetchPriority="high" />
         <div className="recycling-turtle-bubbles" aria-hidden="true" data-reveal>
           {Array.from({ length: 6 }, (_, index) => <span key={index} />)}
         </div>
@@ -67,8 +67,13 @@ export default function Recycling() {
                 ))}
               </ul>
             </div>
-            <img className="recycling-ocean__photo" src={asset('litter-beneath-the-surface.png')}
-              alt="Discarded plastic rings and other litter drifting underwater" loading="lazy" data-reveal />
+            <div className="recycling-ocean__art" data-reveal>
+              <img className="recycling-ocean__photo" src={asset('litter-beneath-the-surface.png')}
+                alt="Discarded plastic rings and other litter drifting underwater" loading="lazy" />
+              <div className="recycling-ocean__bubbles" aria-hidden="true">
+                {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
+              </div>
+            </div>
           </div>
           <OceanCleanup />
         </div>
@@ -106,8 +111,8 @@ export default function Recycling() {
       </section>
 
       <section className="recycling-booking" aria-labelledby="recycling-booking-title">
-        <div className="recycling-shell recycling-booking__card" data-reveal>
-          <img className="recycling-booking__image" src={asset('booking-reef.png')} alt="" loading="lazy" />
+        <div className="recycling-shell recycling-booking__card motion-booking" data-reveal>
+          <img className="recycling-booking__image motion-booking-image" src={asset('booking-reef.png')} alt="" loading="lazy" />
           <img className="recycling-booking__icon" src={asset('calendar.svg')} width="62" height="61" alt="" />
           <div className="recycling-booking__copy">
             <p className="recycling-eyebrow">Ready for your next adventure?</p>

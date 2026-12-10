@@ -5,7 +5,6 @@ body:has(.equipment-page) { margin: 0; background: #f5fbfd; }
   --eq-muted: #527184;
   --eq-orange: #ff9500;
   --eq-mist: #eaf9fd;
-  --eq-footer: #dff3f7;
   --eq-gutter: clamp(16px, 5.55vw, 88px);
   --eq-content: 1520px;
   position: relative;
@@ -228,8 +227,16 @@ body:has(.equipment-page) { margin: 0; background: #f5fbfd; }
 @keyframes eq-card-enter { from { opacity: .6; transform: translateY(9px); } }
 @keyframes eq-heart-pop { 45% { scale: 1.25; } }
 
-.eq-cta { display: grid; align-items: center; min-height: clamp(350px, 32vw, 490px); padding: clamp(50px, 5vw, 72px) var(--eq-gutter); background: var(--eq-footer); }
-.eq-reef-photo { position: absolute; inset: 0 auto 0 0; width: 62%; height: 100%; object-fit: cover; }
+.eq-cta { display: grid; align-items: center; min-height: clamp(350px, 32vw, 490px); padding: clamp(50px, 5vw, 72px) var(--eq-gutter); background: var(--eq-mist); }
+.eq-reef-image {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 62%;
+  overflow: clip;
+  mask-image: linear-gradient(to right, #000 66%, transparent);
+  pointer-events: none;
+}
+.eq-reef-photo { width: 100%; height: 100%; object-fit: cover; }
 .eq-reef-fade { top: 0; height: 100%; }
 .eq-reef-coral, .eq-reef-fish, .eq-reef-bubbles { position: absolute; pointer-events: none; }
 .eq-reef-coral { bottom: 0; right: -58px; }
@@ -273,7 +280,7 @@ body:has(.equipment-page) { margin: 0; background: #f5fbfd; }
   .eq-fish-trail { right: 6%; }
   .eq-bundle-grid { grid-template-columns: minmax(0, 1fr); }
   .eq-cta-copy { margin-left: 0; width: min(100%, 480px); }
-  .eq-reef-photo { width: 100%; opacity: .28; }
+  .eq-reef-image { width: 100%; opacity: .28; mask-image: linear-gradient(to right, #000 35%, transparent); }
   .eq-reef-fade { opacity: .45; }
   .eq-reef-coral, .eq-reef-bubbles { opacity: .55; }
 }

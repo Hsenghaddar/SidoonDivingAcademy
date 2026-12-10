@@ -39,8 +39,8 @@ export default function About() {
 
   return (
     <div className="about-page" ref={page}>
-      <section className="about-hero" aria-labelledby="about-title">
-        <img className="about-hero__image" src={asset('underwater-hero.png')} alt="" fetchPriority="high" />
+      <section className="about-hero motion-discovery" aria-labelledby="about-title">
+        <img className="about-hero__image motion-discovery-image" src={asset('underwater-hero.png')} alt="" fetchPriority="high" />
         <div className="about-shell about-hero__content">
           <p className="about-eyebrow">About the academy</p>
           <h1 id="about-title">More than diving.<br />A deeper connection.</h1>
@@ -120,8 +120,8 @@ export default function About() {
 
       <Wave file="wave-booking.svg" height="71" />
       <section className="about-booking" aria-labelledby="about-booking-title">
-        <div className="about-shell about-booking__card" data-reveal>
-          <img className="about-booking__image" src={asset('booking-reef.png')} alt="" loading="lazy" />
+        <div className="about-shell about-booking__card motion-booking" data-reveal>
+          <img className="about-booking__image motion-booking-image" src={asset('booking-reef.png')} alt="" loading="lazy" />
           <img className="about-booking__icon" src={asset('calendar-days.svg')} width="62" height="61" alt="" />
           <div className="about-booking__copy">
             <p className="about-eyebrow">Ready for your next adventure?</p>

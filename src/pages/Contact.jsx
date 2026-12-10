@@ -180,8 +180,8 @@ export default function Contact() {
 
       <section className="contact-booking" aria-labelledby="contact-booking-title">
         <Wave file="wave-4.svg" height="55" />
-        <div className="contact-booking__card" data-reveal>
-          <img className="contact-booking__image" src={asset('about/booking-reef.png')} alt="" loading="lazy" />
+        <div className="contact-booking__card motion-booking" data-reveal>
+          <img className="contact-booking__image motion-booking-image" src={asset('about/booking-reef.png')} alt="" loading="lazy" />
           <img className="contact-booking__icon" src={asset('contact/calendar.svg')} width="62" height="61" alt="" />
           <div className="contact-booking__copy">
             <p>READY FOR YOUR NEXT ADVENTURE?</p>

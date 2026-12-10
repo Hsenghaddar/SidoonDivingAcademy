@@ -174,7 +174,7 @@ export default function Home() {
           <Link className="home-button home-button--why" to="/about">Learn More About Us</Link>
         </div>
         <div className="home-why__art">
-          <img className="home-why__coral" src={asset('coral.png')} width="512" height="512" alt="" loading="lazy" />
+          <img className="home-why__coral motion-coral" src={asset('coral.png')} width="512" height="512" alt="" loading="lazy" />
           <p className="home-why__motto" aria-hidden="true"><span>Dive</span><span>Explore</span><span>Protect</span></p>
           <span className="home-why__curl" aria-hidden="true">↷</span>
           <div className="home-why__photo home-why__photo--castle" data-reveal>
@@ -229,8 +229,8 @@ export default function Home() {
       </section>
 
       <section className="home-booking" aria-labelledby="home-booking-title">
-        <div className="home-booking__card" data-reveal>
-          <img className="home-booking__photo" src={asset('booking.png')} width="1920" height="819" alt="" loading="lazy" />
+        <div className="home-booking__card motion-booking" data-reveal>
+          <img className="home-booking__photo motion-booking-image" src={asset('booking.png')} width="1920" height="819" alt="" loading="lazy" />
           <img className="home-booking__icon" src={asset('calendar.svg')} width="62" height="61" alt="" />
           <div className="home-booking__copy">
             <p className="home-eyebrow">READY FOR YOUR NEXT ADVENTURE?</p>

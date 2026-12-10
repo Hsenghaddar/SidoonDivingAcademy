@@ -186,7 +186,7 @@
   text-decoration: none;
   transition: background 160ms ease, transform 160ms ease;
 }
-.about-booking__link:hover { background: #ffae32; transform: translateY(-2px); }
+.about-booking__link:hover { background: #ffae32; }
 .about-booking__link:focus-visible { outline-color: white; }
 
 /* The About transition artwork already leads into the shared footer. */
@@ -224,7 +224,6 @@ body:has(.about-page) .eq-dialog .eq-heart-icon { position: absolute; width: 19p
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .about-hero__image { animation: about-hero-photo 2.3s cubic-bezier(.16, .78, .3, 1) both; }
   .about-hero__content > *, .about-copy.is-visible > * { animation: about-rise 560ms ease-out both; }
   .about-hero__content > :nth-child(2), .about-copy.is-visible > :nth-child(2) { animation-delay: 70ms; }
   .about-hero__content > :nth-child(3), .about-copy.is-visible > :nth-child(3) { animation-delay: 140ms; }
@@ -237,16 +236,7 @@ body:has(.about-page) .eq-dialog .eq-heart-icon { position: absolute; width: 19p
       opacity 650ms var(--delay, 0ms) ease-out, transform 650ms var(--delay, 0ms) ease-out;
   }
   .about-page.is-animated [data-reveal]:focus-within { opacity: 1; transform: none; }
-  @supports (animation-timeline: scroll()) {
-    .about-hero__image {
-      animation: about-hero-photo 2.3s cubic-bezier(.16, .78, .3, 1) both, about-hero-parallax linear both;
-      animation-timeline: auto, scroll(root block);
-      animation-range: normal, 0px 690px;
-    }
-  }
 }
-@keyframes about-hero-photo { from { transform: scale(1.045) translateY(-4px); } }
-@keyframes about-hero-parallax { to { translate: 0 10px; scale: 1.04; } }
 @keyframes about-rise { from { opacity: .55; transform: translateY(9px); } }
 @keyframes about-wave-settle { from { translate: 0 4px; } }
 
@@ -277,5 +267,4 @@ body:has(.about-page) .eq-dialog .eq-heart-icon { position: absolute; width: 19p
 }
 @media (prefers-reduced-motion: reduce) {
   .about-page *, body:has(.about-page) .eq-dialog, body:has(.about-page) .eq-dialog::backdrop { animation: none; transition: none; }
-  .about-booking__link:hover { transform: none; }
 }

@@ -156,9 +156,10 @@ function Modal({ title, close, trigger, kind = 'details', children }) {
     const body = document.body
     const oldOverflow = body.style.overflow
     const oldPadding = body.style.paddingRight
-    const gutter = window.innerWidth - document.documentElement.clientWidth
-    if (gutter > 0) body.style.paddingRight = `${parseFloat(getComputedStyle(body).paddingRight) + gutter}px`
+    const viewportWidth = document.documentElement.clientWidth
     body.style.overflow = 'hidden'
+    const addedWidth = document.documentElement.clientWidth - viewportWidth
+    if (addedWidth > 0) body.style.paddingRight = `${parseFloat(getComputedStyle(body).paddingRight) + addedWidth}px`
     dialog.showModal()
 
     return () => {
@@ -207,7 +208,7 @@ function Details({ item, notice, close, trigger, backToWishlist }) {
     <Modal title={item.name} close={close} trigger={trigger}>
       {(titleId, title) => (
         <div className="eq-detail-layout">
-          <div className="eq-detail-photo">
+          <div className={included ? 'eq-detail-photo eq-detail-photo--bundle' : 'eq-detail-photo'}>
             <Artwork file={item.image} alt={item.name} />
             <FavoriteButton item={item} />
           </div>
@@ -229,6 +230,11 @@ function Details({ item, notice, close, trigger, backToWishlist }) {
               </div>
             )}
             <p className="eq-detail-price"><strong>{formatPrice(item.price)}</strong> <span>{item.available ? 'In stock' : 'Out of stock'}</span></p>
+            {included && (
+              <p className="eq-bundle-savings">
+                {formatPrice(item.componentPrice)} separately · Save {formatPrice(item.componentPrice - item.price)}
+              </p>
+            )}
             <div className="eq-detail-actions">
               <Quantity label="quantity" quantity={quantity} decrease={() => setQuantity((count) => count - 1)} increase={() => setQuantity((count) => count + 1)} />
               <button type="button" className="eq-primary" disabled={!item.available} onClick={() => addToCart(item, quantity)}>Add to Cart</button>

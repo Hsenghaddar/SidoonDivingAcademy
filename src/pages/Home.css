@@ -676,6 +676,7 @@
 
 .home-booking__card {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: flex-start;
   gap: 30px;
@@ -688,9 +689,8 @@
   color: #fff;
 }
 
-.home-booking__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.home-booking__card::before { content: ''; position: absolute; inset: 0; background: rgb(6 76 97 / 60%); }
-.home-booking__card > :not(.home-booking__photo) { position: relative; }
+.home-booking__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.home-booking__card::before { content: ''; position: absolute; inset: 0; background: rgb(6 76 97 / 60%); z-index: -1; }
 
 .home-booking__icon { flex: none; margin-top: 22px; }
 .home-booking h2 { margin-top: 1px; font-size: 34px; font-weight: 700; }
@@ -699,8 +699,6 @@
 
 /* Animations (skipped for people who ask for reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
-  .home-hero::before,
-  .home-hero::after { animation: home-hero-in 1400ms cubic-bezier(.2, .7, .2, 1) both; }
   .home-hero__tagline,
   .home-hero__button,
   .home-hero__title { animation: home-rise 800ms cubic-bezier(.2, .7, .2, 1) backwards; }
@@ -720,6 +718,7 @@
 
   .home-button { transition: background 0.15s, transform 0.2s, box-shadow 0.2s; }
   .home-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(255 149 0 / 35%); }
+  .home-button.home-booking__button:hover { transform: none; }
 
   .home-benefits__icon img { transition: transform 0.3s; }
   .home-benefits__list li:hover .home-benefits__icon img { transform: translateY(-4px) scale(1.1); }
@@ -731,8 +730,6 @@
   .home-course__arrow svg { transition: transform 0.2s; }
   .home-course:hover .home-course__arrow svg { transform: translateX(2px); }
 
-  .home-explore__photo { transition: transform 6s ease-out; }
-  .home-explore:hover .home-explore__photo { transform: scale(1.05); }
 
   .home-stats__icon img { animation: home-bob 3s ease-in-out infinite; }
   .home-stats__list li:nth-child(2) .home-stats__icon img { animation-delay: 0.4s; }
@@ -740,7 +737,6 @@
   .home-stats__list li:nth-child(4) .home-stats__icon img { animation-delay: 1.2s; }
   .home-stats__icon .is-flipped { animation-name: home-bob-flipped; }
 
-  .home-why__coral { animation: home-sway 6s ease-in-out infinite; transform-origin: bottom center; }
   .home-why__photo img { transition: transform 0.4s, box-shadow 0.4s; }
   .home-why__photo--castle:hover img { transform: rotate(-4deg) scale(1.04); }
   .home-why__photo--reef:hover img { transform: rotate(4deg) scale(1.04); }
@@ -754,11 +750,9 @@
   .home-booking__icon { animation: home-bob 3s ease-in-out infinite; }
 }
 
-@keyframes home-hero-in { from { transform: scale(1.06); } }
 @keyframes home-rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes home-bob { 50% { transform: translateY(-5px); } }
 @keyframes home-bob-flipped { from, to { transform: scaleX(-1); } 50% { transform: scaleX(-1) translateY(-5px); } }
-@keyframes home-sway { 50% { transform: rotate(3deg); } }
 
 /* Smaller laptops */
 @media (max-width: 1400px) {

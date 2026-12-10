@@ -528,14 +528,10 @@
   .contact-form__footer button,
   .contact-booking__link { transition: background 0.15s, transform 0.2s, box-shadow 0.2s; }
 
-  .contact-form__footer button:hover,
-  .contact-booking__link:hover {
+  .contact-form__footer button:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgb(255 149 0 / 35%);
   }
-
-  .contact-booking__image { transition: transform 900ms ease; }
-  .contact-booking__card:hover .contact-booking__image { transform: scale(1.05); }
 
   .contact-booking__icon { animation: contact-bob 3s ease-in-out infinite; }
 }

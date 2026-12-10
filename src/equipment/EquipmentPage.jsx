@@ -11,8 +11,8 @@ function EquipmentHero({ query, onQueryChange, onSearch }) {
   }
 
   return (
-    <section className="eq-hero" aria-labelledby="equipment-title">
-      <Artwork className="eq-hero-photo" file="equipment-hero.png" />
+    <section className="eq-hero motion-discovery" aria-labelledby="equipment-title">
+      <Artwork className="eq-hero-photo motion-discovery-image" file="equipment-hero.png" />
       <div className="eq-hero-tint" />
       <div className="eq-hero-content">
         <p className="eq-hero-kicker">DIVE EQUIPMENT</p>
@@ -264,10 +264,12 @@ function PopularEquipment({ filters, clearFilters, headingRef }) {
 
 function EquipmentCTA() {
   return (
-    <section className="eq-cta" aria-labelledby="equipment-explore">
-      <Artwork className="eq-reef-photo" file="reef-photo.png" />
+    <section className="eq-cta motion-discovery" aria-labelledby="equipment-explore">
+      <div className="eq-reef-image">
+        <Artwork className="eq-reef-photo motion-discovery-image" file="reef-photo.png" />
+      </div>
       <Artwork className="eq-wave eq-reef-fade" file="reef-photo-fade.svg" />
-      <Artwork className="eq-reef-coral" file="reef-coral.svg" />
+      <Artwork className="eq-reef-coral motion-coral" file="reef-coral.svg" />
       <Artwork className="eq-reef-fish" file="reef-fish.svg" />
       <div className="eq-cta-copy">
         <p className="eq-cta-kicker" aria-label="Explore more">E X P L O R E  M O R E</p>

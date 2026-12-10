@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+  .motion-coral {
+    transform-origin: bottom center;
+    animation: academy-coral-sway 6s ease-in-out infinite;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .motion-booking > .motion-booking-image { transition: transform 900ms ease; }
+  .motion-booking:hover > .motion-booking-image { transform: scale(1.05); }
+}
+
+@keyframes academy-coral-sway {
+  50% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-explore__photo,
+  .motion-discovery-image { transition: transform 6s ease-out; }
+
+  .home-explore:hover .home-explore__photo,
+  .motion-discovery:hover .motion-discovery-image { transform: scale(1.05); }
+}

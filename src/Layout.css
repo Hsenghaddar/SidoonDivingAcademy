@@ -1,5 +1,7 @@
 /* Page fills at least the whole screen, so the footer stays at the bottom even on short pages */
 .layout {
+  --navbar-height: 108px;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -7,4 +9,17 @@
 
 .layout__main {
   flex: 1;
+}
+
+/* These existing hero layouts already reserve space for the overlapping header. */
+.layout__main:has(> :is(.home-page, .about-page, .contact-page)) {
+  margin-block-start: calc(-1 * var(--navbar-height));
+}
+
+@media (max-width: 1280px) {
+  .layout { --navbar-height: 92px; }
+}
+
+@media (max-width: 1279px) {
+  .layout { --navbar-height: 76px; }
 }

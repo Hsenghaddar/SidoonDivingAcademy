@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import whaleTail from '../assets/whale-tail.png'
 import whaleTailWhite from '../assets/whale-tail-white.png'
 import { useShop } from '../equipment/Shop.jsx'
@@ -15,6 +15,8 @@ const LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
+
+const OVERLAY_ROUTES = ['/', '/about', '/contact']
 
 function ShopIcons({ onNavigate }) {
   const { count, favorites, openWishlist, openAccount } = useShop()
@@ -42,7 +44,10 @@ function ShopIcons({ onNavigate }) {
   )
 }
 
-export default function Navbar({ active = false }) {
+export default function Navbar() {
+  const { pathname } = useLocation()
+  const overlay = OVERLAY_ROUTES.includes(pathname)
+  const equipment = pathname === '/equipment' || pathname.startsWith('/equipment/')
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const toggle = useRef(null)
@@ -56,10 +61,11 @@ export default function Navbar({ active = false }) {
   }
 
   return (
-    <header className={`navbar${active ? ' navbar--white' : ''}`} onKeyDown={closeOnEscape}>
+    <header className={`navbar${overlay ? ' navbar--overlay' : ''}${overlay && pathname !== '/' ? ' navbar--soft-links' : ''}${equipment ? ' navbar--equipment' : ''}`}
+      onKeyDown={closeOnEscape}>
       <Link className="navbar__brand" to="/" aria-label="Sidon Diving Academy home" onClick={close}>
         <span className="navbar__logo">
-          <img src={active ? whaleTailWhite : whaleTail} alt="" />
+          <img src={overlay ? whaleTailWhite : whaleTail} alt="" />
         </span>
         <span className="navbar__name">
           <span className="navbar__name-main">SIDON</span>

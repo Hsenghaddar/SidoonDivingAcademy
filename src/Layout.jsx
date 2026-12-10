@@ -6,8 +6,7 @@ import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 
 import './Layout.css'
-
-const WHITE_NAV_PAGES = ['/', '/about', '/contact']
+import './components/motion.css'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -30,10 +29,10 @@ export default function Layout() {
   }, [pathname, navigation])
 
   return (
-    <div className={isEquipment ? 'layout equipment-page' : 'layout'}>
-      <Navbar active={WHITE_NAV_PAGES.includes(pathname)} />
+    <div className="layout">
+      <Navbar />
 
-      <main className="layout__main">
+      <main className={isEquipment ? 'layout__main equipment-page' : 'layout__main'}>
         <Outlet />
       </main>
 

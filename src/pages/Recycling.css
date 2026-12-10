@@ -65,6 +65,8 @@
 .recycling-ocean__intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; gap: clamp(22px, 3.5vw, 54px); }
 .recycling-ocean__summary { max-width: 48ch; margin-top: 10px; color: var(--recycle-muted); font-size: clamp(.96rem, 1.25vw, 1.125rem); line-height: 1.75; }
 .recycling-ocean__photo { width: 100%; aspect-ratio: 633 / 426; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 24px #073b5726; }
+.recycling-ocean__art { position: relative; min-width: 0; border-radius: 16px; }
+.recycling-ocean__bubbles { display: none; }
 .recycling-benefits { display: grid; gap: 12px; margin-top: 22px; }
 .recycling-benefits li { display: flex; align-items: start; gap: 13px; }
 .recycling-benefits__icon { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 36px; border-radius: 10px; background: #b1e9f242; }
@@ -158,7 +160,6 @@
 .recycling-booking__waves { display: grid; align-items: end; margin-top: clamp(45px, 6vw, 90px); }
 .recycling-booking__waves > img { grid-area: 1 / 1; }
 .layout:has(.recycling-page) > .footer > .footer__wave { display: none; }
-.layout:has(.recycling-page) > .navbar { background: #eaf9fd; }
 
 /* Shared account dialogs are mounted alongside the layout by ShopProvider. */
 body:has(.recycling-page) .eq-dialog {
@@ -183,11 +184,10 @@ body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-ra
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .recycling-page.is-animated .recycling-card-grid .is-visible:hover { transform: translateY(-4px); box-shadow: 0 11px 28px #073b572b; }
-  .recycling-page.is-animated .recycling-ocean__photo.is-visible:hover { transform: scale(1.012); }
+  .recycling-page.is-animated .recycling-ocean__art.is-visible:hover { transform: scale(1.012); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .recycling-hero__copy { animation: recycling-hero-enter .7s ease-out; }
-  .recycling-hero__image { animation: recycling-current 3.2s cubic-bezier(.2, .7, .3, 1) both; }
   .recycling-turtle-bubbles {
     display: block;
     position: absolute;
@@ -230,7 +230,38 @@ body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-ra
   }
   .recycling-hero__aqua-wave { animation: recycling-wave-settle 3s ease-in-out 2; }
   .recycling-ocean__fish { animation: recycling-fish-drift 5s ease-in-out 2; }
-  .recycling-ocean__photo.is-visible { animation: recycling-photo 720ms ease-out; }
+  .recycling-ocean__art.is-visible .recycling-ocean__photo { animation: recycling-photo 720ms ease-out; }
+  .recycling-ocean__bubbles {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: clip;
+    pointer-events: none;
+    container-type: size;
+  }
+  .recycling-ocean__bubbles > span {
+    position: absolute;
+    bottom: var(--depth, 7%);
+    left: var(--x, 16%);
+    width: var(--size, 9px);
+    aspect-ratio: 1;
+    border: 1px solid #d7faff88;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 25%, #eeffffb8, transparent 39%);
+    box-shadow: inset -1px -1px 3px #b7f0ff4d;
+    opacity: 0;
+  }
+  .recycling-ocean__art.is-visible .recycling-ocean__bubbles > span {
+    animation: recycling-ocean-rise var(--time, 7s) var(--phase, -.9s) linear infinite;
+  }
+  .recycling-ocean__bubbles > :nth-child(2) { --x: 26%; --size: 5px; --time: 6s; --phase: -3s; }
+  .recycling-ocean__bubbles > :nth-child(3) { --x: 32%; --depth: 13%; --size: 7px; --time: 8s; --phase: -5s; --drift: -9px; }
+  .recycling-ocean__bubbles > :nth-child(4) { --x: 40%; --size: 12px; --time: 9s; --phase: -1s; }
+  .recycling-ocean__bubbles > :nth-child(5) { --x: 56%; --size: 6px; --time: 7.5s; --phase: -5s; }
+  .recycling-ocean__bubbles > :nth-child(6) { --x: 65%; --depth: 14%; --size: 9px; --time: 7.9s; --phase: -2s; --drift: -10px; }
+  .recycling-ocean__bubbles > :nth-child(7) { --x: 77%; --size: 6px; --time: 6.5s; --phase: -3.2s; }
+  .recycling-ocean__bubbles > :nth-child(8) { --x: 85%; --depth: 9%; --size: 11px; --time: 8.5s; --phase: -6s; }
   .recycling-page.is-animated .recycling-card-grid [data-reveal] {
     transition: box-shadow 250ms ease-out, opacity 650ms var(--delay, 0ms) ease-out,
       transform 650ms var(--delay, 0ms) ease-out;
@@ -241,7 +272,13 @@ body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-ra
   .recycling-page.is-animated [data-reveal]:focus-within { opacity: 1; transform: none; }
 }
 @keyframes recycling-hero-enter { from { transform: translateY(10px); opacity: .8; } }
-@keyframes recycling-current { from { transform: scale(1.04) translateY(-4px); } }
+@keyframes recycling-ocean-rise {
+  0% { transform: translate(0, 0) scale(.82); opacity: 0; }
+  17% { opacity: .66; }
+  48% { transform: translate(var(--drift, 9px), -34cqh); }
+  73% { opacity: .55; }
+  100% { transform: translate(-4px, -72cqh) scale(1.12); opacity: 0; }
+}
 @keyframes recycling-bubble-rise {
   0% { transform: translate(-3px, 0) scale(.8); opacity: 0; }
   24% { opacity: .72; }

@@ -42,25 +42,25 @@ const figmaBundles = [
 // Prices are illustrative USD amounts in cents.
 const figmaProducts = [
   {
-    id: 'aquapro-dive-mask', name: 'AquaPro Dive Mask', brand: 'AquaPro', category: 'masks', price: 2500, rating: 4, reviews: 24,
+    id: 'aquapro-dive-mask', name: 'AquaPro Dive Mask', brand: 'AquaPro', category: 'masks', price: 3200, rating: 4, reviews: 24,
     description: 'A low-profile recreational dive mask.',
     details: 'A soft skirt and adjustable strap sit close to the face, while blue trim frames the wide viewing area.',
     specs: { Lens: 'Tempered glass', Skirt: 'Silicone' },
   },
   {
-    id: 'oceanflex-fins', name: 'OceanFlex Fins', brand: 'OceanFlex', category: 'fins', price: 3900, rating: 5, reviews: 18,
+    id: 'oceanflex-fins', name: 'OceanFlex Fins', brand: 'OceanFlex', category: 'fins', price: 6500, rating: 5, reviews: 18,
     description: 'Blue paddle fins for recreational diving.',
     details: 'Flexible blue blades and adjustable heel straps suit a recreational dive kit.',
     specs: { Blade: 'Paddle', Heel: 'Open with adjustable strap' },
   },
   {
-    id: 'neowave-wetsuit', name: 'NeoWave Wetsuit', brand: 'NeoWave', category: 'wetsuits', price: 8900, rating: 4, reviews: 32,
+    id: 'neowave-wetsuit', name: 'NeoWave Wetsuit', brand: 'NeoWave', category: 'wetsuits', price: 15500, rating: 4, reviews: 32,
     description: 'Full-coverage black and blue wetsuit.',
     details: 'Stretch panels at the shoulders and sides allow movement in a full-coverage neoprene suit.',
     specs: { Material: 'Neoprene', Cut: 'Full length' },
   },
   {
-    id: 'deepair-regulator', name: 'DeepAir Regulator', brand: 'DeepAir', category: 'regulators', price: 16500, rating: 4, reviews: 12,
+    id: 'deepair-regulator', name: 'DeepAir Regulator', brand: 'DeepAir', category: 'regulators', price: 28000, rating: 4, reviews: 12,
     description: 'A recreational regulator with an analog gauge.',
     details: 'Includes a first stage, hose-mounted second stage and analog pressure gauge.',
     specs: { Type: 'Recreational scuba regulator', Gauge: 'Analog' },
@@ -107,16 +107,17 @@ export const products = [
 ]
 
 export const productById = new Map(products.map((item) => [item.id, item]))
-const bundleDiscountPercent = 15
+const bundleDiscountPercent = 12
 
-function bundlePrice(items) {
-  const total = items.reduce((sum, id) => sum + productById.get(id).price, 0)
-  return Math.round(total * (100 - bundleDiscountPercent) / 100)
+function priceBundle(bundle, image, featured) {
+  const componentPrice = bundle.items.reduce((sum, id) => sum + productById.get(id).price, 0)
+  const price = Math.round(componentPrice * (100 - bundleDiscountPercent) / 100)
+  return { ...bundle, componentPrice, price, image, featured, available: true }
 }
 
 export const bundles = [
-  ...figmaBundles.map((bundle) => ({ ...bundle, price: bundlePrice(bundle.items), image: `${bundle.id}.png`, featured: true, available: true })),
-  ...demoBundles.map((bundle) => ({ ...bundle, price: bundlePrice(bundle.items), image: `demo/${bundle.id}.jpg`, featured: false, available: true })),
+  ...figmaBundles.map((bundle) => priceBundle(bundle, `${bundle.id}.png`, true)),
+  ...demoBundles.map((bundle) => priceBundle(bundle, `demo/${bundle.id}.jpg`, false)),
 ]
 
 export const shopItems = new Map([...products, ...bundles].map((item) => [item.id, item]))
