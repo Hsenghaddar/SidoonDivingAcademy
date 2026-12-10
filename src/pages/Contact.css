@@ -390,7 +390,7 @@
 /* Book CTA */
 .contact-booking {
   position: relative;
-  padding: 56px clamp(20px, 6.95vw, 100px) 140px;
+  padding: 56px clamp(20px, 6.95vw, 100px) 96px;
   background: var(--mist);
 }
 
