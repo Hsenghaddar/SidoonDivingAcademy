@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
+import PrepGuide from '../components/PrepGuide.jsx'
 import './Courses.css'
 
 const asset = (name) => `${import.meta.env.BASE_URL}courses/${name}`
@@ -58,10 +59,12 @@ function Wave({ name, className = '' }) {
 export default function Courses() {
   const page = useReveal()
   const { hash } = useLocation()
+  const [guideOpen, setGuideOpen] = useState(false)
 
   // Links like /courses#certifications (e.g. from the Home page) scroll straight to that section
   useEffect(() => {
     if (!hash) return
+    if (hash === '#prep-guide') return setGuideOpen(true) // /courses#prep-guide opens the guide
     const target = document.getElementById(hash.slice(1))
     if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 150)
   }, [hash])
@@ -154,6 +157,18 @@ export default function Courses() {
               </li>
             ))}
           </ol>
+
+          {/* Diver's Prep Guide pop-up */}
+          <div className="courses-prep" data-reveal>
+            <span className="courses-prep__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 9.5C3 8.1 4.1 7 5.5 7h13C19.9 7 21 8.1 21 9.5v2c0 1.9-1.6 3.5-3.5 3.5h-2.4l-1.6-2.4a1.8 1.8 0 0 0-3 0L8.9 15H6.5C4.6 15 3 13.4 3 11.5z" /></svg>
+            </span>
+            <div>
+              <h3>New to diving? Get ready before your first dive.</h3>
+              <p>Learn your gear, the buddy check, what to bring and the golden rules underwater.</p>
+            </div>
+            <button type="button" className="courses-prep__button" onClick={() => setGuideOpen(true)}>Open the Diver’s Prep Guide</button>
+          </div>
         </div>
       </section>
 
@@ -233,6 +248,8 @@ export default function Courses() {
           <Link className="courses-booking__link" to="/book">Book Now</Link>
         </div>
       </section>
+
+      <PrepGuide open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   )
 }
