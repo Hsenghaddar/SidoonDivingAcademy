@@ -102,8 +102,39 @@
   box-shadow: 0 4px 4px #00000040;
   transition: transform .25s ease, box-shadow .25s ease;
 }
-.explore-animal__photo { overflow: clip; border-radius: 16px 16px 0 0; }
+.explore-animal { cursor: pointer; }
+.explore-animal:focus-visible { outline: 3px solid #08758e; outline-offset: 4px; }
+.explore-animal__photo { position: relative; overflow: clip; border-radius: 16px 16px 0 0; }
 .explore-animal img { width: 100%; aspect-ratio: 290 / 194; object-fit: cover; }
+
+/* The video sits on top of the photo, invisible until it is playing */
+.explore-animal__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.explore-animal__photo.is-playing .explore-animal__video { opacity: 1; }
+
+/* Small "play" badge in the corner so visitors know the card comes alive */
+.explore-animal__play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ffffff73;
+  border-radius: 50%;
+  background: #073b5759;
+  backdrop-filter: blur(6px);
+}
+.explore-animal__play svg { width: 14px; height: 14px; margin-left: 2px; fill: white; }
+.explore-animal__photo.is-playing .explore-animal__play { opacity: 0; transform: scale(.7); }
 
 /* ---------- Depth meter (fixed on the right side of the screen) ---------- */
 .explore-depth {
@@ -166,17 +197,14 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .explore-page.is-animated :is(.explore-site, .explore-animal).is-visible:hover { transform: translateY(-4px); box-shadow: 0 11px 28px #073b572b; }
 }
-/* Each animal moves its own way when you hover its card */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .explore-animal img { transform-origin: 50% 100%; scale: 1.08; transition: scale .4s ease; }
-  .explore-animal:hover img { scale: 1.12; }
-  .explore-animal--swim:hover img { animation: explore-swim 2.4s ease-in-out infinite; }
-  .explore-animal--dart:hover img { animation: explore-dart 1.6s ease-in-out infinite; }
-  .explore-animal--sway:hover img { animation: explore-sway 2.8s ease-in-out infinite; }
-  .explore-animal--rock:hover img { transform-origin: 50% 85%; animation: explore-rock 3s ease-in-out infinite; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
+  /* photo dissolves into the video with a slow underwater zoom */
+  .explore-animal img, .explore-animal__video { transition: opacity .6s ease, scale 1.2s cubic-bezier(.2, .7, .2, 1), filter .6s ease; }
+  .explore-animal__video { scale: 1.06; }
+  .explore-animal__photo.is-playing .explore-animal__video { scale: 1; }
+  .explore-animal__photo.is-playing img { scale: 1.04; filter: blur(2px); }
+  .explore-animal__play { transition: opacity .3s ease, transform .3s ease; }
+
   .explore-hero__copy { animation: explore-hero-enter .7s ease-out; }
   .explore-page.is-animated :is(.explore-sites__cards, .explore-life__cards) [data-reveal] {
     transition: box-shadow 250ms ease-out, opacity 650ms var(--delay, 0ms) ease-out,
@@ -227,10 +255,6 @@
   100% { transform: translate(1px, -100px) scale(1.1); opacity: 0; }
 }
 @keyframes explore-wave-settle { 50% { translate: 0 -3px; } }
-@keyframes explore-swim { 0%, 100% { rotate: 0deg; translate: 0 0; } 50% { rotate: 1.6deg; translate: 4px -3px; } }
-@keyframes explore-dart { 0%, 100% { translate: 0 0; } 20% { translate: -8px 0; } 35% { translate: 6px -1px; } 55% { translate: 0 0; } }
-@keyframes explore-sway { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.4deg; } }
-@keyframes explore-rock { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
 
 @media (max-width: 900px) {
   .explore-page { --explore-width: min(91%, 1280px); }
