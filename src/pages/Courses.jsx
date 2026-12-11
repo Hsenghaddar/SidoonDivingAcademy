@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
 import './Courses.css'
 
@@ -33,12 +34,37 @@ const services = [
   ['Private guides', 'A dedicated guide for photography, families or groups.', ['icon-guide.svg'], 'private-guide'],
 ]
 
+// Certification levels. depth = maximum depth in meters (the bar is drawn out of 40 m)
+const certifications = [
+  { level: 'Level 1', title: 'Open Water Diver', depth: 18, age: '10+', time: '3–4 days', needs: 'No experience', text: 'Your first certification. Dive with a buddy anywhere in the world.', link: '/book?item=open-water', action: 'Book this course' },
+  { level: 'Level 2', title: 'Advanced Open Water', depth: 30, age: '12+', time: '2 days', needs: 'Open Water Diver', text: 'Deep, navigation and night dives that open up new sites.', link: '/book?item=advanced', action: 'Book this course' },
+  { level: 'Level 3', title: 'Rescue Diver', depth: 30, age: '12+', time: '3 days', needs: 'Advanced Open Water', text: 'Learn to prevent and handle problems, for yourself and others.', link: '/book?item=rescue', action: 'Book this course' },
+  { level: 'Specialties', title: 'Specialty Diver', depth: 40, age: '12+', time: '1–2 days each', needs: 'Open Water Diver', text: 'Nitrox, deep, wreck, night and underwater photography.', link: '/book?item=rescue', action: 'Book a specialty' },
+  { level: 'Professional', title: 'Divemaster', depth: 40, age: '18+', time: '4–6 weeks', needs: 'Rescue Diver + 40 dives', text: 'Your first professional level. Guide divers and assist instructors.', link: '/contact', action: 'Ask our team' },
+]
+
+// What every certification includes (small inline icons)
+const perks = [
+  ['Recognized worldwide', 'Dive with your card in any country.', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z'],
+  ['Valid for life', 'Your certification never expires.', 'M4 6.5h16v11H4zM4 10h16M7.5 14h4'],
+  ['Digital + printed card', 'Plus a logbook for your first dives.', 'M6 3.5h9l3 3v14H6zM9 10h6M9 14h6M9 18h3'],
+  ['Max 4 students', 'Per instructor, in every course.', 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 20c.6-3.3 2.6-5 5.5-5s4.9 1.7 5.5 5M13.2 15.4c.9-.3 1.8-.4 2.8-.4 2.9 0 4.9 1.7 5.5 5'],
+]
+
 function Wave({ name, className = '' }) {
   return <img className={`courses-wave ${className}`} src={asset(`${name}.svg`)} alt="" />
 }
 
 export default function Courses() {
   const page = useReveal()
+  const { hash } = useLocation()
+
+  // Links like /courses#certifications (e.g. from the Home page) scroll straight to that section
+  useEffect(() => {
+    if (!hash) return
+    const target = document.getElementById(hash.slice(1))
+    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 150)
+  }, [hash])
 
   function showCourses() {
     document.getElementById('courses-list').scrollIntoView({ behavior: 'smooth' })
@@ -128,6 +154,47 @@ export default function Courses() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="courses-certs" id="certifications" aria-labelledby="courses-certs-title">
+        <div className="courses-shell">
+          <div data-reveal>
+            <p className="courses-eyebrow">Certifications</p>
+            <h2 id="courses-certs-title">Learn. Dive. Get Certified.</h2>
+            <p className="courses-intro courses-intro--wide">Every level takes you deeper. Each certification is recognized worldwide and stays valid for life.</p>
+          </div>
+
+          <ol className="courses-certs__list">
+            {certifications.map((cert, index) => (
+              <li className="courses-cert" key={cert.title} data-reveal style={{ '--delay': `${index * 70}ms`, '--depth': cert.depth / 40 }}>
+                <p className="courses-cert__level">{cert.level}</p>
+                <h3>{cert.title}</h3>
+                <div className="courses-cert__gauge" aria-label={`Maximum depth ${cert.depth} meters`}>
+                  <span className="courses-cert__bar"><span /></span>
+                  <strong>{cert.depth} m</strong>
+                </div>
+                <dl className="courses-cert__facts">
+                  <div><dt>Min. age</dt><dd>{cert.age}</dd></div>
+                  <div><dt>Duration</dt><dd>{cert.time}</dd></div>
+                  <div><dt>You need</dt><dd>{cert.needs}</dd></div>
+                </dl>
+                <p className="courses-cert__text">{cert.text}</p>
+                <Link className="courses-cert__link" to={cert.link}>{cert.action} →</Link>
+              </li>
+            ))}
+          </ol>
+
+          <ul className="courses-certs__perks" data-reveal>
+            {perks.map(([title, text, icon]) => (
+              <li key={title}>
+                <span className="courses-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d={icon} /></svg>
+                </span>
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
