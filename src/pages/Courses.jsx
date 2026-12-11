@@ -182,12 +182,18 @@ export default function Courses() {
 
           <ol className="courses-certs__list">
             {certifications.map((cert, index) => (
-              <li className="courses-cert" key={cert.title} data-reveal style={{ '--delay': `${index * 70}ms`, '--depth': cert.depth / 40 }}>
-                <p className="courses-cert__level">{cert.level}</p>
-                <h3>{cert.title}</h3>
-                <div className="courses-cert__gauge" aria-label={`Maximum depth ${cert.depth} meters`}>
-                  <span className="courses-cert__bar"><span /></span>
-                  <strong>{cert.depth} m</strong>
+              <li className="courses-cert" key={cert.title} data-reveal style={{ '--delay': `${index * 70}ms`, '--depth': cert.depth / 40, '--slice': `${index * 25}%` }}>
+                {/* sea top: the 5 cards together show one continuous underwater view */}
+                <div className="courses-cert__sea" style={{ backgroundImage: `url(${asset('cert-sea.jpg')})` }}>
+                  <p className="courses-cert__level">{cert.level}</p>
+                  <h3>{cert.title}</h3>
+                  <div className="courses-cert__gauge" aria-label={`Maximum depth ${cert.depth} meters`}>
+                    <span className="courses-cert__bar"><span /></span>
+                    <strong>{cert.depth} m</strong>
+                  </div>
+                  <svg className="courses-cert__wave" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 14c20-9 40-9 60 0s40 9 60 0 40-9 60 0 40 9 60 0v10H0z" />
+                  </svg>
                 </div>
                 <dl className="courses-cert__facts">
                   <div><dt>Min. age</dt><dd>{cert.age}</dd></div>
