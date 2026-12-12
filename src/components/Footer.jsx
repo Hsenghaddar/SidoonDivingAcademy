@@ -8,21 +8,25 @@ import youtube from '../assets/youtube.png'
 import wave from '../assets/wave.svg'
 import './Footer.css'
 
-const QUICK_LINKS = [
-  [
-    { label: 'Home', href: '/' },
-    { label: 'Courses & Services', href: '/courses' },
-    { label: 'Equipment', href: '/equipment' },
-    { label: 'Learn About Diving', href: '/learn' },
-    { label: 'Explore the Sea', href: '/explore' },
-  ],
-  [
-    { label: 'Certifications', href: '/certifications' },
-    { label: 'About Us', href: '/about' },
-    { label: 'Contact Us', href: '/contact' },
-    { label: 'Book Now', href: '/book' },
-    { label: 'Recycling', href: '/recycling' },
-  ],
+const LINK_GROUPS = [
+  {
+    title: 'Quick Links',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'Courses & Services', href: '/courses' },
+      { label: 'Equipment', href: '/equipment' },
+      { label: 'Explore the Sea', href: '/explore' },
+    ],
+  },
+  {
+    title: 'The Academy',
+    links: [
+      { label: 'About Us', href: '/about' },
+      { label: 'Contact Us', href: '/contact' },
+      { label: 'Certifications', href: '/certifications' },
+      { label: 'Book Now', href: '/book' },
+    ],
+  },
 ]
 
 const SOCIALS = [
@@ -39,28 +43,29 @@ export default function Footer({ showWave = true, socialUrls = {} }) {
       {showWave && <img className="footer__wave" src={wave} alt="" aria-hidden="true" />}
 
       <div className="footer__inner">
-        <Link className="footer__brand" to="/" aria-label="Sidon Diving Academy home">
-          <span className="footer__logo">
-            <img src={whaleTail} alt="" />
-          </span>
-          <span className="footer__name-main">SIDON</span>
-          <span className="footer__name-sub">DIVING ACADEMY</span>
-        </Link>
+        <div className="footer__about">
+          <Link className="footer__brand" to="/" aria-label="Sidon Diving Academy home">
+            <span className="footer__logo">
+              <img src={whaleTail} alt="" />
+            </span>
+            <span className="footer__name">SIDON<br />DIVING ACADEMY</span>
+          </Link>
+          <p className="footer__tagline">Dive • Explore • Protect</p>
+          <p className="footer__text">Discover a deeper connection<br />with the Mediterranean.</p>
+        </div>
 
-        <nav className="footer__quick" aria-label="Quick links">
-          <h2 className="footer__heading">Quick Links</h2>
-          <div className="footer__columns">
-            {QUICK_LINKS.map((column, i) => (
-              <ul key={i} className="footer__list">
-                {column.map((link) => (
-                  <li key={link.label}>
-                    <Link to={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </nav>
+        {LINK_GROUPS.map((group) => (
+          <nav key={group.title} className="footer__group" aria-label={group.title}>
+            <h2 className="footer__heading">{group.title}</h2>
+            <ul className="footer__list">
+              {group.links.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
 
         <div className="footer__follow">
           <h2 className="footer__heading">Follow Us</h2>
@@ -75,13 +80,12 @@ export default function Footer({ showWave = true, socialUrls = {} }) {
           </ul>
         </div>
 
-        <p className="footer__copy">© 2026 Sidon Diving Academy. All rights reserved.</p>
-        <p className="footer__tagline">Dive • Explore • Protect</p>
-
-        <div className="footer__coral footer__coral--big" aria-hidden="true">
-          <img src={coral} alt="" />
+        <div className="footer__bottom">
+          <p>© 2026 Sidon Diving Academy. All rights reserved.</p>
+          <p>Sidon, Lebanon <span aria-hidden="true">•</span> Mediterranean Sea</p>
         </div>
-        <div className="footer__coral footer__coral--small" aria-hidden="true">
+
+        <div className="footer__coral" aria-hidden="true">
           <img src={coral} alt="" />
         </div>
       </div>

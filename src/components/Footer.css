@@ -1,12 +1,13 @@
+/* Footer (About page design in Figma) */
 .footer {
   --navy: #073b57;
   --muted: #527184;
 
   position: relative;
-  background: #dff3f7;
+  background: #ecfaff;
   overflow-x: clip;
+  font-family: 'Poppins', sans-serif;
 }
-
 
 .footer__wave {
   position: absolute;
@@ -20,27 +21,24 @@
 .footer__inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(150px, 23.5%) minmax(360px, 39.5%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 410fr) minmax(0, 310fr) minmax(0, 300fr) minmax(0, 220fr);
   grid-template-areas:
-    'brand quick follow'
-    'copy  copy  tagline';
-  row-gap: 24px;
+    'about quick academy follow'
+    'bottom bottom bottom bottom';
   max-width: 1440px;
   margin: 0 auto;
-  padding: 24px 50px 20px;
+  padding: 30px clamp(24px, 6.95vw, 100px) 14px;
 }
 
-/* Logo */
+/* Brand */
+.footer__about { grid-area: about; }
+
 .footer__brand {
-  grid-area: brand;
-  align-self: start;
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
-  align-items: center;
-  width: 131px;
+  align-items: flex-start;
+  gap: 8px;
   color: var(--navy);
-  font-family: 'Poppins', sans-serif;
-  line-height: normal;
   text-decoration: none;
 }
 
@@ -61,38 +59,38 @@
   max-width: none;
 }
 
-.footer__name-main {
-  font-size: 28px;
+.footer__name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: 2.8px;
+  line-height: 24px;
 }
 
-.footer__name-sub {
+.footer__tagline {
+  margin: 12px 0 0;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1.3px;
-  white-space: nowrap;
+  font-weight: 500;
+  line-height: 20.8px;
+  color: var(--muted);
 }
 
-/* Headings + links */
+.footer__text {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 22.4px;
+  color: var(--muted);
+}
+
+/* Link columns */
+.footer__group:nth-of-type(1) { grid-area: quick; }
+.footer__group:nth-of-type(2) { grid-area: academy; }
+
 .footer__heading {
-  margin: 0;
-  margin-bottom: 8px;
-  font-family: 'Poppins', sans-serif;
+  margin: 0 0 8px;
   font-size: 18px;
   font-weight: 600;
-  line-height: 26px;
-  letter-spacing: 1.44px;
+  line-height: 28.8px;
   color: var(--navy);
-}
-
-.footer__quick {
-  grid-area: quick;
-}
-
-.footer__columns {
-  display: flex;
-  gap: 60px;
 }
 
 .footer__list {
@@ -101,31 +99,23 @@
   list-style: none;
 }
 
-.footer__list:first-child {
-  width: 185px;
-}
-
 .footer__list a {
-  font-family: 'Poppins', sans-serif;
   font-size: 15px;
-  line-height: 28px;
-  letter-spacing: 1.2px;
+  line-height: 27px;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.15s;
 }
 
-.footer__list a:hover {
-  color: var(--navy);
-}
+.footer__list a:hover { color: var(--navy); }
 
-.footer__follow {
-  grid-area: follow;
-}
+/* Social */
+.footer__follow { grid-area: follow; }
+.footer__follow .footer__heading { margin-bottom: 14px; }
 
 .footer__social {
   display: flex;
-  gap: 16px;
+  gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -138,9 +128,7 @@
   transition: opacity 0.15s;
 }
 
-.footer__social a:hover {
-  opacity: 0.7;
-}
+.footer__social a:hover { opacity: 0.7; }
 
 .footer__social img {
   display: block;
@@ -149,35 +137,34 @@
   object-fit: cover;
 }
 
-/* Bottom row */
-.footer__copy {
-  grid-area: copy;
-  align-self: end;
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  color: #78909c;
+/* Divider + bottom line */
+.footer__bottom {
+  grid-area: bottom;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 22px;
+  padding: 12px 118px 0 0;
+  border-top: 1px solid #bed7e1;
 }
 
-.footer__tagline {
-  grid-area: tagline;
-  justify-self: end;
-  align-self: end;
-  position: relative;
-  z-index: 1;
+.footer__bottom p {
   margin: 0;
-  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   font-weight: 500;
-  line-height: 26px;
-  letter-spacing: 1.04px;
+  line-height: 20.8px;
   color: var(--muted);
 }
 
-/* Coral decoration, sitting just above the tagline */
+.footer__bottom p:last-child { font-size: 12px; font-weight: 400; }
+
+/* Coral, overlapping the end of the divider */
 .footer__coral {
   position: absolute;
+  right: 29px;
+  bottom: 14px;
+  width: 156px;
+  height: 134px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -185,134 +172,72 @@
 .footer__coral img {
   position: absolute;
   top: 0;
+  left: 15.15%;
   width: 100%;
   height: 117.11%;
   max-width: none;
 }
 
-.footer__coral--big {
-  bottom: 44px;
-  right: -36px;
-  width: 176px;
-  height: 150px;
-}
-
-.footer__coral--big img {
-  left: 0;
-}
-
-.footer__coral--small {
-  bottom: 44px;
-  right: 104px;
-  width: 106px;
-  height: 90px;
-}
-
-.footer__coral--small img {
-  left: 15.15%;
-}
-
-/* Small laptop / tablet: same layout as desktop, just tighter */
+/* Tablet: brand on the left, link columns beside it, Follow Us under the links */
 @media (max-width: 960px) {
   .footer__inner {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    column-gap: 32px;
-    padding: 24px 32px 20px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'about quick academy'
+      'about follow follow'
+      'bottom bottom bottom';
+    gap: 18px 32px;
+    padding-top: 26px;
   }
 
-  .footer__brand { width: auto; }
-  .footer__columns { gap: 40px; }
-  .footer__list:first-child { width: auto; }
-  .footer__list a { font-size: 14px; letter-spacing: 0.6px; white-space: nowrap; }
-  .footer__social { gap: 12px; }
-  .footer__tagline { white-space: nowrap; }
+  .footer__follow { display: flex; align-items: center; gap: 24px; }
+  .footer__follow .footer__heading { margin: 0; }
 
-  .footer__coral--small { display: none; }
-  .footer__coral--big { right: -30px; width: 120px; height: 102px; opacity: 0.6; }
+  .footer__bottom { margin-top: 0; padding-right: 90px; }
+  .footer__coral { right: 8px; width: 110px; height: 95px; }
 }
 
-/* Phone: compact, left-aligned */
-@media (max-width: 700px) {
+/* Phone: compact */
+@media (max-width: 600px) {
   .footer__wave { top: -43px; height: 44px; }
 
   .footer__inner {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'brand'
-      'quick'
-      'follow'
-      'copy'
-      'tagline';
-    justify-items: stretch;
-    row-gap: 16px;
-    padding: 18px 20px 16px;
-    text-align: left;
-  }
-
-  /* horizontal logo, like the navbar */
-  .footer__brand {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    justify-self: start;
-    align-items: center;
-    justify-items: start;
-    column-gap: 10px;
-    width: auto;
-  }
-
-  .footer__logo { grid-row: 1 / 3; width: 44px; height: 37px; }
-  .footer__name-main { font-size: 20px; letter-spacing: 1.6px; line-height: 1.1; }
-  .footer__name-sub { font-size: 10px; letter-spacing: 0.8px; }
-
-  .footer__follow { justify-self: start; margin-top: 2px; }
-  .footer__follow .footer__heading { display: none; }
-  .footer__social { gap: 10px; }
-
-  /* round social buttons */
-  .footer__social a {
-    box-sizing: content-box;
-    padding: 8px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 2px 8px rgb(7 59 87 / 8%);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .footer__social a:hover {
-    opacity: 1;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgb(7 59 87 / 15%);
-  }
-
-  .footer__quick {
-    justify-self: stretch;
-    padding-top: 16px;
-    border-top: 1px solid #bed7e1;
-  }
-
-  .footer__quick .footer__heading { display: block; }
-  .footer__list { display: block; }
-
-  .footer__list:first-child { width: auto; }
-
-  .footer__columns {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 28px;
+    grid-template-areas:
+      'about about'
+      'quick academy'
+      'follow follow'
+      'bottom bottom';
+    gap: 16px 24px;
+    padding: 22px 20px 14px;
   }
 
-  .footer__list a { display: inline-block; padding: 3px 0; font-size: 14px; line-height: 22px; letter-spacing: 0.3px; }
+  .footer__about { display: block; }
 
-  .footer__copy {
-    margin-top: 4px;
-    padding-top: 14px;
-    border-top: 1px solid #bed7e1;
-    font-size: 11px;
+  .footer__brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
   }
 
-  .footer__tagline { grid-area: tagline; justify-self: start; margin-top: -14px; padding-top: 0; font-size: 12px; }
+  .footer__logo { width: 48px; height: 41px; }
+  .footer__name { font-size: 17px; line-height: 20px; }
+  .footer__tagline { margin-top: 12px; }
+  .footer__text { margin-top: 2px; }
 
-  .footer__coral--small { display: none; }
-  .footer__coral--big { right: -24px; bottom: 30px; width: 96px; height: 82px; opacity: 0.45; }
+  .footer__heading { margin-bottom: 6px; font-size: 16px; }
+  .footer__follow { display: block; }
+  .footer__follow .footer__heading { margin-bottom: 12px; }
+  .footer__list a { font-size: 14px; line-height: 28px; }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 0;
+    padding: 12px 0 0;
+  }
+
+  .footer__bottom p { font-size: 12px; }
+
+  .footer__coral { right: -12px; bottom: 74px; width: 96px; height: 83px; opacity: 0.8; }
 }

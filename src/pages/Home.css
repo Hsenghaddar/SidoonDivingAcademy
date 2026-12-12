@@ -525,8 +525,8 @@
   filter: drop-shadow(0 2px 1px rgb(6 6 6 / 19%));
 }
 
-.home-why h2 { font-size: 38px; font-weight: 700; line-height: 46px; }
-.home-why__text { max-width: 626px; font-size: 20px; line-height: 26px; letter-spacing: 3px; }
+.home-why h2 { font-size: clamp(26px, var(--dpx) * 38, 38px); font-weight: 700; line-height: 1.21; }
+.home-why__text { max-width: min(626px, var(--dpx) * 620); font-size: 20px; line-height: 26px; letter-spacing: 3px; }
 .home-button--why { border-radius: 25px; }
 
 .home-why__art {
@@ -538,33 +538,9 @@
 }
 
 .home-why__coral,
-.home-why__motto,
-.home-why__curl,
 .home-why__photo { position: absolute; }
 
 .home-why__coral { top: calc(var(--dpx) * 64); left: calc(var(--dpx) * 1067); width: calc(var(--dpx) * 209); height: calc(var(--dpx) * 209); opacity: 0.45; }
-
-.home-why__motto {
-  top: calc(var(--dpx) * 39);
-  left: calc(var(--dpx) * 1281);
-  display: grid;
-  width: 131px;
-  transform: rotate(-5deg);
-  font-family: Montserrat, sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 35px;
-  letter-spacing: 3.6px;
-}
-
-.home-why__curl {
-  top: calc(var(--dpx) * 8);
-  left: calc(var(--dpx) * 1199);
-  font-size: 60px;
-  font-weight: 700;
-  line-height: 46px;
-  transform: rotate(-8deg);
-}
 
 .home-why__photo { width: calc(var(--dpx) * 435); height: calc(var(--dpx) * 290); pointer-events: auto; }
 .home-why__photo--castle { top: calc(var(--dpx) * 49); left: calc(var(--dpx) * 738); }
@@ -672,11 +648,10 @@
 .home-story__card a:hover { color: var(--navy); }
 
 /* Book your dive */
-.home-booking { background: #ecfaff; padding: 70px 100px 40px; }
+.home-booking { background: #ecfaff; padding: 70px 100px 100px; }
 
 .home-booking__card {
   position: relative;
-  isolation: isolate;
   display: flex;
   align-items: flex-start;
   gap: 30px;
@@ -689,8 +664,9 @@
   color: #fff;
 }
 
-.home-booking__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.home-booking__card::before { content: ''; position: absolute; inset: 0; background: rgb(6 76 97 / 60%); z-index: -1; }
+.home-booking__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-booking__card::before { content: ''; position: absolute; inset: 0; background: rgb(6 76 97 / 60%); }
+.home-booking__card > :not(.home-booking__photo) { position: relative; }
 
 .home-booking__icon { flex: none; margin-top: 22px; }
 .home-booking h2 { margin-top: 1px; font-size: 34px; font-weight: 700; }
@@ -699,6 +675,8 @@
 
 /* Animations (skipped for people who ask for reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
+  .home-hero::before,
+  .home-hero::after { animation: home-hero-in 1400ms cubic-bezier(.2, .7, .2, 1) both; }
   .home-hero__tagline,
   .home-hero__button,
   .home-hero__title { animation: home-rise 800ms cubic-bezier(.2, .7, .2, 1) backwards; }
@@ -718,7 +696,6 @@
 
   .home-button { transition: background 0.15s, transform 0.2s, box-shadow 0.2s; }
   .home-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(255 149 0 / 35%); }
-  .home-button.home-booking__button:hover { transform: none; }
 
   .home-benefits__icon img { transition: transform 0.3s; }
   .home-benefits__list li:hover .home-benefits__icon img { transform: translateY(-4px) scale(1.1); }
@@ -730,6 +707,8 @@
   .home-course__arrow svg { transition: transform 0.2s; }
   .home-course:hover .home-course__arrow svg { transform: translateX(2px); }
 
+  .home-explore__photo { transition: transform 6s ease-out; }
+  .home-explore:hover .home-explore__photo { transform: scale(1.05); }
 
   .home-stats__icon img { animation: home-bob 3s ease-in-out infinite; }
   .home-stats__list li:nth-child(2) .home-stats__icon img { animation-delay: 0.4s; }
@@ -737,6 +716,7 @@
   .home-stats__list li:nth-child(4) .home-stats__icon img { animation-delay: 1.2s; }
   .home-stats__icon .is-flipped { animation-name: home-bob-flipped; }
 
+  .home-why__coral { animation: home-sway 6s ease-in-out infinite; transform-origin: bottom center; }
   .home-why__photo img { transition: transform 0.4s, box-shadow 0.4s; }
   .home-why__photo--castle:hover img { transform: rotate(-4deg) scale(1.04); }
   .home-why__photo--reef:hover img { transform: rotate(4deg) scale(1.04); }
@@ -750,9 +730,11 @@
   .home-booking__icon { animation: home-bob 3s ease-in-out infinite; }
 }
 
+@keyframes home-hero-in { from { transform: scale(1.06); } }
 @keyframes home-rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes home-bob { 50% { transform: translateY(-5px); } }
 @keyframes home-bob-flipped { from, to { transform: scaleX(-1); } 50% { transform: scaleX(-1) translateY(-5px); } }
+@keyframes home-sway { 50% { transform: rotate(3deg); } }
 
 /* Smaller laptops */
 @media (max-width: 1400px) {
@@ -770,34 +752,12 @@
   .home-booking { padding-inline: 40px; }
 }
 
-/* Tablets: "why choose us" art moves under its text */
 @media (max-width: 1300px) {
   .home-stats__inner { flex-direction: column; align-items: flex-start; gap: 16px; padding-block: 24px 60px; }
   .home-stats__intro { width: auto; }
   .home-stats__intro p { max-width: 560px; }
   .home-stats__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
   .home-stats__list li { width: auto; }
-
-  /* keep the deep-water part of the picture at its design size so it fills the taller section */
-  .home-why { background-size: max(100%, 1440px) auto; background-position: center -3300px; }
-  .home-why__copy { padding: 72px 40px 0; }
-
-  .home-why__art {
-    --a: min(100cqw / 760, 1px);
-    position: relative;
-    inset: auto;
-    width: calc(var(--a) * 740);
-    height: calc(var(--a) * 620);
-    margin: 0 auto;
-  }
-
-  .home-why__coral { top: calc(var(--a) * 34); left: calc(var(--a) * 367); width: calc(var(--a) * 209); height: calc(var(--a) * 209); }
-  .home-why__motto { top: calc(var(--a) * 9); left: calc(var(--a) * 581); width: calc(var(--a) * 131); font-size: calc(var(--a) * 24); line-height: calc(var(--a) * 35); letter-spacing: calc(var(--a) * 3.6); }
-  .home-why__curl { top: calc(var(--a) * -22); left: calc(var(--a) * 499); font-size: calc(var(--a) * 60); line-height: calc(var(--a) * 46); }
-  .home-why__photo { width: calc(var(--a) * 435); height: calc(var(--a) * 290); }
-  .home-why__photo--castle { top: calc(var(--a) * 49); left: calc(var(--a) * 38); }
-  .home-why__photo--reef { top: calc(var(--a) * 269); left: calc(var(--a) * 269); }
-  .home-why__photo img { border-width: calc(var(--a) * 5); }
 }
 
 @media (max-width: 1100px) {
@@ -819,6 +779,30 @@
   .home-booking__card { flex-wrap: wrap; padding: 40px; }
   .home-booking__copy { flex: 1 1 360px; }
   .home-booking__button { margin: 8px 0 0 92px; }
+}
+
+/* Tablets and phones: "why choose us" art moves under its text */
+@media (max-width: 1023px) {
+  /* keep the deep-water part of the picture at its design size so it fills the taller section */
+  .home-why { background-size: max(100%, 1440px) auto; background-position: center -3300px; }
+  .home-why__copy { gap: 18px; padding: 56px 20px 0; }
+  .home-why h2 { font-size: 30px; line-height: 38px; }
+  .home-why__text { max-width: 626px; }
+
+  .home-why__art {
+    --a: min(100cqw / 760, 1px);
+    position: relative;
+    inset: auto;
+    width: calc(var(--a) * 740);
+    height: calc(var(--a) * 620);
+    margin: 24px auto 0;
+  }
+
+  .home-why__coral { top: calc(var(--a) * 34); left: calc(var(--a) * 367); width: calc(var(--a) * 209); height: calc(var(--a) * 209); }
+  .home-why__photo { width: calc(var(--a) * 435); height: calc(var(--a) * 290); }
+  .home-why__photo--castle { top: calc(var(--a) * 49); left: calc(var(--a) * 38); }
+  .home-why__photo--reef { top: calc(var(--a) * 269); left: calc(var(--a) * 269); }
+  .home-why__photo img { border-width: calc(var(--a) * 5); }
 }
 
 @media (max-width: 800px) {
@@ -912,11 +896,8 @@
   .home-stats__list li { height: auto; padding-bottom: 8px; }
   .home-stats__list span:last-child { line-height: 24px; margin-top: 2px; }
 
-  .home-why__copy { gap: 18px; padding: 56px 20px 0; }
   .home-why .home-eyebrow { font-size: 15px; }
-  .home-why h2 { font-size: 30px; line-height: 38px; }
   .home-why__text { font-size: 16px; letter-spacing: 1px; }
-  .home-why__art { margin-top: 24px; }
 
   .home-reviews__inner { padding: 96px 20px 56px; }
   .home-reviews .home-eyebrow { font-size: 15px; }
@@ -928,10 +909,78 @@
   .home-story__card { padding: 20px; }
   .home-story__card h3 { font-size: 20px; }
 
-  .home-booking { padding: 40px 16px 48px; }
+  .home-booking { padding: 40px 16px 88px; }
   .home-booking__card { gap: 16px; padding: 28px 22px; }
   .home-booking__icon { width: 46px; height: 46px; margin-top: 0; }
   .home-booking__copy { flex-basis: 100%; }
   .home-booking .home-eyebrow { font-size: 12px; letter-spacing: 2px; }
   .home-booking h2 { font-size: 26px; }
+}
+
+/* Phones: the photos still overlap like the desktop collage, sized to the phone's width */
+@media (max-width: 600px) {
+  .home-why__art {
+    width: auto;
+    height: auto;
+    aspect-ratio: 10 / 9;
+    margin: 32px 24px 0;
+    margin-bottom: 64px;
+  }
+
+  .home-why__coral { top: 0; left: auto; right: 4%; width: 34%; height: auto; aspect-ratio: 1; }
+
+  .home-why__photo { width: 70%; height: auto; aspect-ratio: 3 / 2; }
+  .home-why__photo--castle { top: 5%; left: 2%; }
+  .home-why__photo--reef { top: 41%; left: auto; right: 2%; }
+
+  .home-why__photo img { border-width: 4px; border-radius: 16px; transform: rotate(-6deg); }
+  .home-why__photo--reef img { transform: rotate(6deg); }
+}
+
+/* Tablets only (between the phone and laptop layouts) */
+@media (min-width: 701px) and (max-width: 1023px) {
+  /* Explore the sea: full-width copy on a darker tint instead of a cramped right column */
+  .home-explore { min-height: 0; }
+  .home-explore__tint { background: linear-gradient(90deg, rgb(7 59 87 / 70%), rgb(7 59 87 / 25%)); }
+  .home-explore__photo { object-position: 35% center; }
+  .home-explore__copy { padding: 130px 48px 80px; }
+  .home-explore h2 { max-width: 520px; font-size: 36px; line-height: 44px; }
+  .home-explore__text { min-height: 0; max-width: 520px; margin: 16px 0 28px; font-size: 16px; letter-spacing: 0.6px; }
+
+  /* Impact in numbers: icons share one height so the numbers line up, labels stay on short lines */
+  .home-stats__list li { height: auto; justify-content: flex-start; padding-bottom: 8px; }
+  .home-stats__icon { flex: none; height: 52px; }
+  .home-stats__list strong { margin-top: 8px; line-height: 44px; }
+  .home-stats__list span:last-child { margin-top: 2px; font-size: 13px; line-height: 20px; letter-spacing: 0.5px; }
+
+  /* Why choose us: text and photo collage side by side */
+  .home-why {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 24px;
+    min-height: 0;
+  }
+
+  .home-why__copy { padding: 56px 0 80px 32px; }
+
+  .home-why__art {
+    --a: calc((50cqw - 36px) / 740);
+    justify-self: end;
+    margin: 0 24px 24px 0;
+  }
+}
+
+/* Why choose us: slightly smaller heading and paragraph from tablets up */
+@media (min-width: 701px) {
+  .home-why h2 { font-size: clamp(24px, var(--dpx) * 34, 34px); }
+  .home-why__text { font-size: 18px; letter-spacing: 2.5px; }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .home-why__text { font-size: 15px; letter-spacing: 1px; }
+}
+
+@media (min-width: 701px) and (max-width: 1023px) {
+  .home-why h2 { font-size: 27px; line-height: 34px; }
 }
