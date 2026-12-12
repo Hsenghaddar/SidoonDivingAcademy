@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
+import DiveExperience from './explore/DiveExperience.jsx'
 import './Explore.css'
 
 const asset = (name) => `${import.meta.env.BASE_URL}explore/${name}`
@@ -167,6 +168,8 @@ export default function Explore() {
         <Wave name="hero-wave-aqua" className="explore-hero__aqua-wave" />
         <Wave name="hero-wave-pale" className="explore-hero__pale-wave" />
       </section>
+
+      <DiveExperience />
 
       <section className="explore-sites" aria-labelledby="explore-sites-title">
         <div className="explore-shell">
