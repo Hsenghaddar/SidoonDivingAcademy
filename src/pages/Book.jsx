@@ -5,6 +5,7 @@ import { useAccount } from '../context/AccountContext.jsx'
 import { useStoredValue } from '../context/localStorage.js'
 import { useShop } from '../equipment/Shop.jsx'
 import { formatPrice } from '../equipment/catalog.js'
+import PrepGuide from '../components/PrepGuide.jsx'
 import './Book.css'
 
 const asset = (name) => `${import.meta.env.BASE_URL}${name}`
@@ -131,7 +132,7 @@ function Summary({ choice }) {
   )
 }
 
-function Confirmation({ booking, onAnother }) {
+function Confirmation({ booking, onAnother, onGuide }) {
   const next = [
     ['We confirm your booking', `Our team calls or WhatsApps you on ${booking.phone} within 24 hours.`],
     ['Get ready', 'Arrive at our Sidon dive center 30 minutes early with an ID and your certification card if you have one.'],
@@ -147,7 +148,12 @@ function Confirmation({ booking, onAnother }) {
         {next.map(([title, text], index) => (
           <li key={title} style={{ '--i': index }}>
             <span>{index + 1}</span>
-            <div><h3>{title}</h3><p>{text}</p></div>
+            <div>
+              <h3>{title}</h3><p>{text}</p>
+              {index === 1 && (
+                <button type="button" className="book-link book-done__guide" onClick={onGuide}>Read the Diver’s Prep Guide →</button>
+              )}
+            </div>
           </li>
         ))}
       </ol>
@@ -216,6 +222,7 @@ export default function Book() {
   const [details, setDetails] = useState({ ...emptyDetails, name: activeProfile?.name ?? '' })
   const [error, setError] = useState('')
   const [done, setDone] = useState(null)
+  const [guideOpen, setGuideOpen] = useState(false)
   const panelRef = useRef(null)
   const firstRender = useRef(true)
 
@@ -322,7 +329,7 @@ export default function Book() {
       <section className="book-main" aria-label="Booking form">
         <div className={`book-shell book-main__grid${done ? ' book-main__grid--done' : ''}`}>
           <div className="book-panel" ref={panelRef}>
-            {done ? <Confirmation booking={done} onAnother={startOver} /> : (
+            {done ? <Confirmation booking={done} onAnother={startOver} onGuide={() => setGuideOpen(true)} /> : (
               <form className="book-card book-form" onSubmit={next} noValidate={step === 1 || step === 4}>
                 <ol className="book-progress" aria-label="Booking steps">
                   {stepNames.map((name, index) => {
@@ -494,6 +501,7 @@ export default function Book() {
       </section>
 
       <MyBookings bookings={bookings} signedIn={Boolean(activeProfile)} onCancel={cancelBooking} onSignIn={openAccount} />
+      <PrepGuide open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   )
 }

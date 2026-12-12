@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
 import './Explore.css'
@@ -11,13 +11,98 @@ const sites = [
   ['Batroun', 'site-batroun.png', 'Explore the underwater beauty of Batroun, where divers can discover rocky reefs, colorful marine life, fascinating rock formations, and the clear blue waters of the Mediterranean Sea.', 'Sunset over the rocks of Batroun'],
 ]
 
-// [name, image, image position inside its frame, hover movement]
+// [name, photo, photo position inside its frame, video that plays on hover]
 const marineLife = [
-  ['Sea Turtles', 'life-sea-turtles.png', 'center', 'swim'],
-  ['Reef Fish', 'life-reef-fish.png', 'center', 'dart'],
-  ['Coral & Reefs', 'life-coral-reefs.png', '50% 90%', 'sway'],
-  ['Wrecks & Ruins', 'life-wrecks-ruins.png', '50% 33%', 'rock'],
+  ['Sea Turtles', 'life-sea-turtles.png', 'center', 'life-sea-turtles.mp4'],
+  ['Reef Fish', 'life-reef-fish.png', 'center', 'life-reef-fish.mp4'],
+  ['Coral & Reefs', 'life-coral-reefs.png', '50% 90%', 'life-coral-reefs.mp4'],
+  ['Wrecks & Ruins', 'life-wrecks-ruins.png', '50% 33%', 'life-wrecks-ruins.mp4'],
 ]
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// A marine life card: shows the photo, and fades into a living underwater video
+// when you hover it (computer), focus it (keyboard) or scroll to it (phone).
+function AnimalCard({ name, image, position, video, index }) {
+  const cardRef = useRef(null)
+  const videoRef = useRef(null)
+  const stopTimer = useRef(null)
+  const [playing, setPlaying] = useState(false)
+
+  function play() {
+    const clip = videoRef.current
+    if (!clip || prefersReducedMotion()) return
+    clearTimeout(stopTimer.current)
+    clip.play().catch(() => {}) // the photo simply stays if the browser blocks playing
+  }
+
+  function stop() {
+    const clip = videoRef.current
+    if (!clip) return
+    setPlaying(false)
+    // wait for the fade-out to finish, then pause and rewind for next time
+    stopTimer.current = setTimeout(() => { clip.pause(); clip.currentTime = 0 }, 600)
+  }
+
+  useEffect(() => {
+    const card = cardRef.current
+    const clip = videoRef.current
+    // start downloading the video shortly before the card comes on screen, so hovering is instant
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      clip.preload = 'auto'
+      clip.load()
+      preload.disconnect()
+    }, { rootMargin: '300px' })
+    preload.observe(card)
+
+    // phones and tablets have no hover: play while the card is mostly on screen
+    let autoplay
+    if (window.matchMedia('(hover: none)').matches) {
+      autoplay = new IntersectionObserver(([entry]) => (entry.isIntersecting ? play() : stop()), { threshold: 0.7 })
+      autoplay.observe(card)
+    }
+    return () => {
+      preload.disconnect()
+      autoplay?.disconnect()
+      clearTimeout(stopTimer.current)
+    }
+  }, [])
+
+  return (
+    <li
+      ref={cardRef}
+      className="explore-animal"
+      data-reveal
+      style={{ '--delay': `${index * 65}ms` }}
+      tabIndex={0}
+      aria-label={`${name}: video preview`}
+      onMouseEnter={play}
+      onMouseLeave={stop}
+      onFocus={play}
+      onBlur={stop}
+    >
+      <div className={`explore-animal__photo${playing ? ' is-playing' : ''}`}>
+        <img src={asset(image)} alt="" loading="lazy" style={{ objectPosition: position }} />
+        <video
+          ref={videoRef}
+          className="explore-animal__video"
+          src={asset(video)}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          onPlaying={() => setPlaying(true)}
+        />
+        <span className="explore-animal__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+        </span>
+      </div>
+      <h3>{name}</h3>
+    </li>
+  )
+}
 
 const MAX_DEPTH = 30
 
@@ -120,13 +205,8 @@ export default function Explore() {
             <p className="explore-intro">Sightings depend on the site and the season.</p>
           </div>
           <ul className="explore-life__cards">
-            {marineLife.map(([name, image, position, movement], index) => (
-              <li className={`explore-animal explore-animal--${movement}`} key={name} data-reveal style={{ '--delay': `${index * 65}ms` }}>
-                <div className="explore-animal__photo">
-                  <img src={asset(image)} alt="" loading="lazy" style={{ objectPosition: position }} />
-                </div>
-                <h3>{name}</h3>
-              </li>
+            {marineLife.map(([name, image, position, video], index) => (
+              <AnimalCard key={name} name={name} image={image} position={position} video={video} index={index} />
             ))}
           </ul>
         </div>
