@@ -1,10 +1,3 @@
-@font-face {
-  font-family: Montserrat;
-  src: url('/about/montserrat-800.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
-}
-
 .about-page {
   --about-navy: #073b57;
   --about-deep: #032f46;
@@ -193,29 +186,6 @@
 .layout:has(.about-page) > .footer { background: #ecfaff; }
 .layout:has(.about-page) > .footer > .footer__wave { display: none; }
 
-/* The account dialogs sit beside the layout, outside the Equipment theme. */
-body:has(.about-page) .eq-dialog {
-  position: fixed;
-  width: min(960px, calc(100% - 24px));
-  max-height: calc(100dvh - 24px);
-  padding: 0;
-  overflow: auto;
-  border: 0;
-  border-radius: 20px;
-  background: #f5fbfd;
-  color: #073b57;
-}
-body:has(.about-page) .eq-dialog--account { width: min(506px, calc(100% - 24px)); }
-body:has(.about-page) .eq-dialog--wishlist { width: min(680px, calc(100% - 24px)); }
-body:has(.about-page) .eq-drawer { inset: 0 0 0 auto; width: min(480px, 100%); height: 100dvh; max-height: none; margin: 0; border-radius: 20px 0 0 20px; }
-body:has(.about-page) .eq-dialog :where(h2, h3, p, ul) { margin: 0; }
-body:has(.about-page) .eq-dialog ul { padding: 0; list-style: none; }
-body:has(.about-page) .eq-dialog button { border: 0; font: inherit; cursor: pointer; }
-body:has(.about-page) .eq-dialog .eq-primary { padding: 10px 16px; border-radius: 24px; background: #ff9500; color: #073b57; font-weight: 600; }
-body:has(.about-page) .eq-dialog .eq-close { position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; background: white; color: #073b57; font-size: 24px; }
-body:has(.about-page) .eq-dialog .eq-favorite { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; background: transparent; }
-body:has(.about-page) .eq-dialog .eq-heart-icon { position: absolute; width: 19px; }
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .about-community__list li:hover .about-community__photo img { transform: scale(1.035); }
   .about-page.is-animated :is(.about-values__list, .about-community__list) .is-visible:hover {
@@ -266,5 +236,5 @@ body:has(.about-page) .eq-dialog .eq-heart-icon { position: absolute; width: 19p
   .about-booking__icon { width: 40px; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-page *, body:has(.about-page) .eq-dialog, body:has(.about-page) .eq-dialog::backdrop { animation: none; transition: none; }
+  .about-page * { animation: none; transition: none; }
 }

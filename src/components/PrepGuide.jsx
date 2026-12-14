@@ -197,6 +197,7 @@ const tabs = [
 export default function PrepGuide({ open, onClose }) {
   const dialogRef = useRef(null)
   const bodyRef = useRef(null)
+  const tabsRef = useRef(null)
   const pressedBackdrop = useRef(false)
   const [tab, setTab] = useState(0)
   const [closing, setClosing] = useState(false)
@@ -216,7 +217,18 @@ export default function PrepGuide({ open, onClose }) {
   useEffect(() => () => document.documentElement.classList.remove('prep-guide-open'), [])
 
   // Start each tab at the top
-  useEffect(() => { bodyRef.current?.scrollTo(0, 0) }, [tab])
+  useEffect(() => {
+    bodyRef.current?.scrollTo(0, 0)
+    if (!open) return
+    const strip = tabsRef.current
+    const active = strip?.querySelector('[aria-current="step"]')
+    if (!active) return
+    const bounds = strip.getBoundingClientRect()
+    const item = active.getBoundingClientRect()
+    if (item.left < bounds.left || item.right > bounds.right) {
+      strip.scrollBy({ left: item.left < bounds.left ? item.left - bounds.left - 8 : item.right - bounds.right + 8 })
+    }
+  }, [tab, open])
 
   function close() {
     if (closing) return
@@ -263,7 +275,7 @@ export default function PrepGuide({ open, onClose }) {
           </button>
         </header>
 
-        <nav className="prep-guide__tabs" aria-label="Guide sections">
+        <nav ref={tabsRef} className="prep-guide__tabs" aria-label="Guide sections">
           {tabs.map((item, index) => (
             <button
               key={item.label}

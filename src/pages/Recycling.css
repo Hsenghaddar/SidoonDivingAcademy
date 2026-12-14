@@ -1,17 +1,10 @@
-@font-face {
-  font-family: Montserrat;
-  src: url('/recycling/montserrat-600.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
 .recycling-page {
   --recycle-navy: #073b57;
   --recycle-muted: #527184;
   --recycle-pale: #eaf9fd;
   --recycle-aqua: #5ce5ea;
   --recycle-orange: #ff9500;
-  --recycle-width: min(89%, 1280px);
+  --recycle-width: var(--content-width);
   background: var(--recycle-pale);
   color: var(--recycle-navy);
   font-family: Poppins, sans-serif;
@@ -64,8 +57,8 @@
 .recycling-ocean__fish { position: absolute; top: calc(-1 * clamp(48px, 7vw, 115px)); width: min(30%, 213px); height: auto; }
 .recycling-ocean__intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; gap: clamp(22px, 3.5vw, 54px); }
 .recycling-ocean__summary { max-width: 48ch; margin-top: 10px; color: var(--recycle-muted); font-size: clamp(.96rem, 1.25vw, 1.125rem); line-height: 1.75; }
-.recycling-ocean__photo { width: 100%; aspect-ratio: 633 / 426; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 24px #073b5726; }
-.recycling-ocean__art { position: relative; min-width: 0; border-radius: 16px; }
+.recycling-ocean__photo { width: 100%; aspect-ratio: 633 / 426; object-fit: cover; border-radius: var(--card-radius); box-shadow: 0 10px 24px #073b5726; }
+.recycling-ocean__art { position: relative; min-width: 0; border-radius: var(--card-radius); }
 .recycling-ocean__bubbles { display: none; }
 .recycling-benefits { display: grid; gap: 12px; margin-top: 22px; }
 .recycling-benefits li { display: flex; align-items: start; gap: 13px; }
@@ -100,12 +93,12 @@
   justify-items: center;
   min-height: clamp(166px, 14vw, 202px);
   padding: clamp(16px, 2.2vw, 30px);
-  border-radius: 16px;
+  border-radius: var(--card-radius);
   background: white;
   color: var(--recycle-navy);
   text-align: center;
   box-shadow: 0 4px 9px #032f4626;
-  transition: transform .25s ease, box-shadow .25s ease;
+  transition: translate var(--motion-hover-duration) var(--motion-hover-easing), box-shadow var(--motion-hover-duration) var(--motion-hover-easing);
 }
 .recycling-steps__cards h3 { display: flex; align-items: center; gap: clamp(10px, 1.45vw, 21px); font-size: clamp(1.3rem, 2.75vw, 2.5rem); font-weight: 600; line-height: 1.2; }
 .recycling-steps__number {
@@ -161,29 +154,8 @@
 .recycling-booking__waves > img { grid-area: 1 / 1; }
 .layout:has(.recycling-page) > .footer > .footer__wave { display: none; }
 
-/* Shared account dialogs are mounted alongside the layout by ShopProvider. */
-body:has(.recycling-page) .eq-dialog {
-  position: fixed;
-  width: min(960px, calc(100% - 24px));
-  max-height: calc(100dvh - 24px);
-  padding: 0;
-  overflow: auto;
-  border: 0;
-  border-radius: 20px;
-  background: #f5fbfd;
-  color: #073b57;
-}
-body:has(.recycling-page) .eq-dialog--account { width: min(506px, calc(100% - 24px)); }
-body:has(.recycling-page) .eq-dialog--wishlist { width: min(680px, calc(100% - 24px)); }
-body:has(.recycling-page) .eq-drawer { inset: 0 0 0 auto; width: min(480px, 100%); height: 100dvh; max-height: none; margin: 0; border-radius: 20px 0 0 20px; }
-body:has(.recycling-page) .eq-dialog :where(h2, h3, p, ul) { margin: 0; }
-body:has(.recycling-page) .eq-dialog ul { padding: 0; list-style: none; }
-body:has(.recycling-page) .eq-dialog button { border: 0; font: inherit; cursor: pointer; }
-body:has(.recycling-page) .eq-dialog .eq-close { position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; background: white; color: #073b57; font-size: 24px; }
-body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-radius: 24px; background: #ff9500; color: #073b57; font-weight: 600; }
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .recycling-page.is-animated .recycling-card-grid .is-visible:hover { transform: translateY(-4px); box-shadow: 0 11px 28px #073b572b; }
+  .recycling-page.is-animated .recycling-card-grid .is-visible:hover { translate: 0 -4px; box-shadow: 0 11px 28px #073b572b; }
   .recycling-page.is-animated .recycling-ocean__art.is-visible:hover { transform: scale(1.012); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -263,7 +235,8 @@ body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-ra
   .recycling-ocean__bubbles > :nth-child(7) { --x: 77%; --size: 6px; --time: 6.5s; --phase: -3.2s; }
   .recycling-ocean__bubbles > :nth-child(8) { --x: 85%; --depth: 9%; --size: 11px; --time: 8.5s; --phase: -6s; }
   .recycling-page.is-animated .recycling-card-grid [data-reveal] {
-    transition: box-shadow 250ms ease-out, opacity 650ms var(--delay, 0ms) ease-out,
+    transition: translate var(--motion-hover-duration) var(--motion-hover-easing),
+      box-shadow var(--motion-hover-duration) var(--motion-hover-easing), opacity 650ms var(--delay, 0ms) ease-out,
       transform 650ms var(--delay, 0ms) ease-out;
   }
   .recycling-steps__number, .recycling-impact dd { transform-origin: center; }
@@ -309,5 +282,5 @@ body:has(.recycling-page) .eq-dialog .eq-primary { padding: 10px 16px; border-ra
   .recycling-booking__icon { width: 42px; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .recycling-page *, body:has(.recycling-page) .eq-dialog, body:has(.recycling-page) .eq-dialog::backdrop { animation: none; transition: none; }
+  .recycling-page * { animation: none; transition: none; }
 }

@@ -260,3 +260,11 @@
 .eq-wishlist .eq-primary { min-height: 38px; padding: 8px 14px; color: #fff; font-size: 13px; }
 
 @keyframes eq-wishlist-in { from { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-dialog, .eq-dialog *, .eq-dialog::backdrop,
+  .eq-shop-feedback:not(:empty) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

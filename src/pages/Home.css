@@ -1,31 +1,3 @@
-@font-face {
-  font-family: Montserrat;
-  src: url('/home/montserrat-300.woff2') format('woff2');
-  font-weight: 300;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Montserrat;
-  src: url('/home/montserrat-400.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Montserrat;
-  src: url('/recycling/montserrat-600.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Montserrat;
-  src: url('/about/montserrat-800.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
-}
-
 /* The design is 1440px wide. --px is one design pixel at the current page width,
    so the hero lines up with the words painted into its picture at every size. */
 .home-page {
@@ -356,9 +328,9 @@
   min-height: 330px;
   padding-bottom: 24px;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--card-radius);
   background: #ecfaff;
-  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+  box-shadow: var(--card-shadow);
 }
 
 .home-courses__list li { display: flex; }
@@ -700,8 +672,8 @@
   .home-benefits__icon img { transition: transform 0.3s; }
   .home-benefits__list li:hover .home-benefits__icon img { transform: translateY(-4px) scale(1.1); }
 
-  .home-course { transition: transform 0.3s, box-shadow 0.3s; }
-  .home-course:hover { transform: translateY(-6px); box-shadow: 0 14px 24px rgb(7 59 87 / 22%); }
+  .home-course { transition: translate var(--motion-hover-duration) var(--motion-hover-easing), box-shadow var(--motion-hover-duration) var(--motion-hover-easing); }
+  .home-course:hover { translate: 0 -4px; box-shadow: 0 14px 24px rgb(7 59 87 / 22%); }
   .home-course__photo img { transition: transform 0.5s; }
   .home-course:hover .home-course__photo img { transform: scale(1.07); }
   .home-course__arrow svg { transition: transform 0.2s; }
@@ -721,11 +693,20 @@
   .home-why__photo--castle:hover img { transform: rotate(-4deg) scale(1.04); }
   .home-why__photo--reef:hover img { transform: rotate(4deg) scale(1.04); }
 
-  .home-reviews__list li { transition: transform 0.3s, background 0.3s; }
-  .home-reviews__list li:hover { transform: translateY(-6px); background: rgb(255 255 255 / 22%); }
+  .home-reviews__list li { transition: translate var(--motion-hover-duration) var(--motion-hover-easing), background var(--motion-hover-duration) var(--motion-hover-easing); }
+  .home-reviews__list li:hover { translate: 0 -4px; background: rgb(255 255 255 / 22%); }
 
-  .home-story__card { transition: transform 0.3s, box-shadow 0.3s; }
-  .home-story__card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgb(7 59 87 / 12%); }
+  .home-story__card { transition: translate var(--motion-hover-duration) var(--motion-hover-easing), box-shadow var(--motion-hover-duration) var(--motion-hover-easing); }
+  .home-story__card:hover { translate: 0 -4px; box-shadow: 0 12px 26px rgb(7 59 87 / 12%); }
+
+  /* Keep hover feedback independent of each card's scroll-reveal delay. */
+  .home-page.is-animated :is(.home-reviews__list li, .home-story__card)[data-reveal] {
+    transition: translate var(--motion-hover-duration) var(--motion-hover-easing),
+      box-shadow var(--motion-hover-duration) var(--motion-hover-easing),
+      background var(--motion-hover-duration) var(--motion-hover-easing),
+      opacity 650ms var(--delay, 0ms) ease-out,
+      transform 650ms var(--delay, 0ms) cubic-bezier(.2, .7, .2, 1);
+  }
 
   .home-booking__icon { animation: home-bob 3s ease-in-out infinite; }
 }
@@ -933,7 +914,7 @@
   .home-why__photo--castle { top: 5%; left: 2%; }
   .home-why__photo--reef { top: 41%; left: auto; right: 2%; }
 
-  .home-why__photo img { border-width: 4px; border-radius: 16px; transform: rotate(-6deg); }
+  .home-why__photo img { border-width: 4px; border-radius: var(--card-radius); transform: rotate(-6deg); }
   .home-why__photo--reef img { transform: rotate(6deg); }
 }
 

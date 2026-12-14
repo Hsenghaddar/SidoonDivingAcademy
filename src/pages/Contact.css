@@ -1,10 +1,3 @@
-@font-face {
-  font-family: Montserrat;
-  src: url('/about/montserrat-800.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
-}
-
 .contact-page {
   --navy: #073b57;
   --deep: #032f46;

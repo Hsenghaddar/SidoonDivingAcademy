@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import { bundles, categories, categoryName, equipmentPaths, filterProducts, formatPrice, productById, products } from './catalog.js'
 import { Artwork, CartControl, FavoriteButton, useShop } from './Shop.jsx'
@@ -127,7 +128,7 @@ function FeaturedBundles() {
         </div>
         <div className="eq-carousel-heading-actions">
           <CarouselControls label="bundles" {...carousel} />
-          <a className="eq-view-bundles" href={equipmentPaths.bundles}>View All Bundles →</a>
+          <Link className="eq-view-bundles" to={equipmentPaths.bundles}>View All Bundles →</Link>
         </div>
       </div>
       <div className="eq-bundle-reveal" data-reveal>
@@ -254,7 +255,7 @@ function PopularEquipment({ filters, clearFilters, headingRef }) {
         </div>
         <div className="eq-carousel-heading-actions">
           <CarouselControls label="products" {...carousel} />
-          <a className="eq-view-products" href={equipmentPaths.products}>View All Products →</a>
+          <Link className="eq-view-products" to={equipmentPaths.products}>View All Products →</Link>
         </div>
       </div>
       <PopularProductGrid key={carousel.offset + ':' + carousel.visible.length} products={carousel.visible} direction={carousel.direction} />
@@ -275,10 +276,10 @@ function EquipmentCTA() {
         <p className="eq-cta-kicker" aria-label="Explore more">E X P L O R E  M O R E</p>
         <h2 id="equipment-explore">Equip Yourself<br />for Deeper Discoveries</h2>
         <p className="eq-cta-description">From essential gear to advanced equipment, find everything you need for a safer and more enjoyable underwater experience.</p>
-        <a className="eq-shop" href={equipmentPaths.products}>
+        <Link className="eq-shop" to={equipmentPaths.products}>
           <Artwork file="shop-button-background.svg" />
           <span>Shop All Equipment </span>
-        </a>
+        </Link>
       </div>
       <Artwork className="eq-reef-bubbles" file="reef-bubbles.svg" />
     </section>
@@ -313,7 +314,7 @@ export default function EquipmentPage() {
 
   return (
     <>
-      <main ref={page}>
+      <div ref={page}>
         <EquipmentHero query={query} onQueryChange={updateQuery}
           onSearch={(query) => applyFilters({ category: 'all', query })} />
         <EquipmentCategories selected={filters.category} onSelect={(category) => applyFilters({ category, query: '' })} />
@@ -321,7 +322,7 @@ export default function EquipmentPage() {
         <PopularEquipment key={JSON.stringify(filters)} filters={filters} headingRef={headingRef}
           clearFilters={() => applyFilters(defaultFilters)} />
         <EquipmentCTA />
-      </main>
+      </div>
       <CartControl floating />
     </>
   )

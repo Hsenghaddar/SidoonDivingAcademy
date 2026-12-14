@@ -145,7 +145,7 @@ export default function Explore() {
   const page = useReveal()
 
   function showMarineLife() {
-    document.getElementById('explore-life').scrollIntoView({ behavior: 'smooth' })
+    document.getElementById('explore-life').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 
   return (

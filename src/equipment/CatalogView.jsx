@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { BundleCard, ProductCard } from './EquipmentPage.jsx'
 import { bundles, categories, equipmentPaths, filterProducts, productById } from './catalog.js'
 import { CartControl } from './Shop.jsx'
@@ -88,14 +88,14 @@ export function CatalogView({ type }) {
   }
 
   return (
-    <main className="eq-catalog">
+    <div className="eq-catalog">
       <div className="eq-catalog-title">
         <h1>{title}</h1>
         <CartControl />
       </div>
       <nav className="eq-catalog-tabs" aria-label="Shop equipment">
-        <a href={equipmentPaths.products} aria-current={productView ? 'page' : undefined}>Products</a>
-        <a href={equipmentPaths.bundles} aria-current={!productView ? 'page' : undefined}>Bundles</a>
+        <Link to={equipmentPaths.products} aria-current={productView ? 'page' : undefined}>Products</Link>
+        <Link to={equipmentPaths.bundles} aria-current={!productView ? 'page' : undefined}>Bundles</Link>
       </nav>
       <CatalogFilters filters={filters} draft={draft} setDraft={setDraft} update={update} productView={productView} />
       <div className="eq-catalog-summary">
@@ -113,6 +113,6 @@ export function CatalogView({ type }) {
           productView ? <ProductCard key={item.id} product={item} /> : <BundleCard key={item.id} bundle={item} catalog />
         ))}
       </div>
-    </main>
+    </div>
   )
 }

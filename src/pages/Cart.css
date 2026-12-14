@@ -58,9 +58,9 @@
 }
 
 .cart-card {
-  border-radius: 16px;
+  border-radius: var(--card-radius);
   background: #fff;
-  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+  box-shadow: var(--card-shadow);
 }
 
 /* Cart items */
@@ -102,7 +102,7 @@
   margin-top: 13px;
   padding: 0 10px;
   border: 1px solid #527184;
-  border-radius: 16px;
+  border-radius: var(--card-radius);
   color: #073b57;
   font-size: 20px;
 }
@@ -161,7 +161,7 @@
 .cart-summary__promo button {
   height: 34px;
   border: 1px solid #527184;
-  border-radius: 16px;
+  border-radius: var(--card-radius);
   color: #527184;
   font-size: 18px;
 }

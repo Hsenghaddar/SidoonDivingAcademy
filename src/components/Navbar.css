@@ -218,7 +218,6 @@
 }
 .navbar :focus-visible { outline: 2px solid #087fa4; outline-offset: 3px; }
 .navbar--overlay :focus-visible { outline-color: #5ce5ea; }
-.footer :focus-visible { outline: 2px solid #087fa4; outline-offset: 3px; }
 
 @media (max-width: 1380px) {
   .navbar { gap: 12px; }

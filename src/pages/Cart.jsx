@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import { categoryName, formatPrice, shopItems } from '../equipment/catalog.js'
 import { Artwork, useShop } from '../equipment/Shop.jsx'
 import useReveal from '../hooks/useReveal.js'
-import { CHECKOUT_FORM_ID, CheckoutDetails, Confirmation, DELIVERY_FEE, emptyDetails } from './Checkout.jsx'
 import './Cart.css'
+import { CHECKOUT_FORM_ID, CheckoutDetails, Confirmation, DELIVERY_FEE, emptyDetails } from './Checkout.jsx'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 

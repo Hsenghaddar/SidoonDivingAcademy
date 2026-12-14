@@ -21,3 +21,9 @@
   .home-explore:hover .home-explore__photo,
   .motion-discovery:hover .motion-discovery-image { transform: scale(1.05); }
 }
+
+:where(.courses-book, .courses-hero__button, .explore-hero__button,
+  .courses-booking__link, .recycling-booking__link, .cleanup-action) {
+  transition: background var(--motion-hover-duration) var(--motion-hover-easing),
+    filter var(--motion-hover-duration) var(--motion-hover-easing);
+}

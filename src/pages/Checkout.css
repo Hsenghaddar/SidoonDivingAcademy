@@ -13,6 +13,7 @@
 
 .checkout-progress {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 22px;
   padding: 0;
@@ -23,7 +24,7 @@
   counter-reset: step;
 }
 
-.checkout-progress li { display: flex; align-items: center; gap: 10px; counter-increment: step; }
+.checkout-progress li { flex: none; display: flex; align-items: center; gap: 10px; counter-increment: step; }
 .checkout-progress li::before {
   content: counter(step);
   display: grid;

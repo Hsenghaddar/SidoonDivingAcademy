@@ -23,7 +23,7 @@ const LINK_GROUPS = [
     links: [
       { label: 'About Us', href: '/about' },
       { label: 'Contact Us', href: '/contact' },
-      { label: 'Certifications', href: '/certifications' },
+      { label: 'Certifications', href: '/courses#certifications' },
       { label: 'Book Now', href: '/book' },
     ],
   },

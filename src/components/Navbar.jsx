@@ -95,7 +95,10 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const toggle = useRef(null)
+  const header = useRef(null)
   const close = () => setOpen(false)
+
+  useEffect(() => { setOpen(false) }, [pathname])
 
   // While the phone menu is open: no page scrolling behind it,
   // and close it if the window grows back to the desktop layout
@@ -105,25 +108,38 @@ export default function Navbar() {
     const root = document.documentElement
     root.classList.add('navbar-menu-open')
     const onChange = (event) => { if (!event.matches) setOpen(false) }
+    function onKeyDown(event) {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggle.current?.focus()
+      }
+      if (event.key !== 'Tab') return
+      const items = [...header.current.querySelectorAll('a[href], button:not(:disabled)')]
+        .filter((element) => element.getClientRects().length > 0)
+      const first = items[0]
+      const last = items.at(-1)
+      if (event.shiftKey && (document.activeElement === first || !header.current.contains(document.activeElement))) {
+        event.preventDefault()
+        last?.focus()
+      } else if (!event.shiftKey && (document.activeElement === last || !header.current.contains(document.activeElement))) {
+        event.preventDefault()
+        first?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
     media.addEventListener('change', onChange)
     return () => {
+      document.removeEventListener('keydown', onKeyDown)
       root.classList.remove('navbar-menu-open')
       media.removeEventListener('change', onChange)
     }
   }, [open])
 
-  function closeOnEscape(event) {
-    if (event.key === 'Escape' && open) {
-      close()
-      toggle.current?.focus()
-    }
-  }
-
   const white = overlay || open
 
   return (
     <header className={`navbar${overlay ? ' navbar--overlay' : ''}${overlay && pathname !== '/' ? ' navbar--soft-links' : ''}${equipment ? ' navbar--equipment' : ''}${open ? ' is-open' : ''}`}
-      onKeyDown={closeOnEscape}>
+      ref={header}>
       {open && <div className="navbar__backdrop" aria-hidden="true" onClick={close} />}
 
       <Link className="navbar__brand" to="/" aria-label="Sidon Diving Academy home" onClick={close}>

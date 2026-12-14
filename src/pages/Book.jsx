@@ -239,7 +239,7 @@ export default function Book() {
     if (firstRender.current) { firstRender.current = false; return }
     const panel = panelRef.current
     if (!panel) return
-    if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
     panel.querySelector('h2')?.focus({ preventScroll: true })
   }, [step, done])
 

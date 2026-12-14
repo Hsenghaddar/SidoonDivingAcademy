@@ -66,11 +66,13 @@ export default function Courses() {
     if (!hash) return
     if (hash === '#prep-guide') return setGuideOpen(true) // /courses#prep-guide opens the guide
     const target = document.getElementById(hash.slice(1))
-    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 150)
+    if (!target) return
+    const timer = setTimeout(() => target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 150)
+    return () => clearTimeout(timer)
   }, [hash])
 
   function showCourses() {
-    document.getElementById('courses-list').scrollIntoView({ behavior: 'smooth' })
+    document.getElementById('courses-list').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 
   return (

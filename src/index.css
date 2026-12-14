@@ -1,3 +1,12 @@
+/* Existing design values shared by comparable page components. */
+:root {
+  --card-radius: 16px;
+  --card-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+  --content-width: min(89%, 1280px);
+  --motion-hover-duration: 220ms;
+  --motion-hover-easing: ease-out;
+}
+
 *,
 *::before,
 *::after {
@@ -15,6 +24,11 @@ body {
   background: #f5fbfd; /* page background from the Figma frames */
 }
 
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 img {
   display: block;
 }
@@ -27,8 +41,10 @@ img {
     transition-delay: var(--delay, 0ms);
   }
 
-  .is-animated [data-reveal].is-visible {
+  .is-animated [data-reveal]:is(.is-visible, :focus-within) {
     opacity: 1;
     transform: none;
   }
+
+  .is-animated [data-reveal]:focus-within { transition-delay: 0ms; }
 }
